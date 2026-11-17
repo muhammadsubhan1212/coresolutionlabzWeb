@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="section-padding">
+    <section className="section-padding pt-36! lg:pt-44!">
       <Container className="max-w-3xl">
         <h1 className="text-3xl font-semibold text-primary sm:text-4xl">Privacy Policy</h1>
         <p className="mt-3 text-sm text-muted">Last updated: January 2026</p>

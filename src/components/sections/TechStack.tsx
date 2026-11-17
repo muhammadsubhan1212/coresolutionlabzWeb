@@ -1,29 +1,40 @@
+import { Cloud, Database, Layout, Server, Smartphone, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { techStack } from "@/lib/data";
 
+const icons: LucideIcon[] = [Layout, Server, Smartphone, Cloud, Database];
+
 export function TechStack() {
   return (
-    <section className="section-padding bg-white">
-      <Container className="flex flex-col gap-14 lg:gap-16">
+    <section className="section-padding relative overflow-hidden bg-surface">
+      <Container className="flex flex-col gap-12 lg:gap-16">
         <SectionHeading
+          split
           eyebrow="Technology"
-          title="Capability, not a checklist of buzzwords"
-          description="We select technology based on fit and longevity, not trends — pairing mature, well-supported tools with modern frameworks where they earn their place."
+          title="Capability, not a checklist"
+          highlight="of buzzwords."
+          description="We choose technology for fit and longevity, not trends — pairing mature, well-supported tools with modern frameworks where they earn their place."
         />
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          {techStack.map((group, index) => (
-            <Reveal
-              key={group.category}
-              delay={index * 0.06}
-              className="flex flex-col gap-2.5 rounded-2xl border border-border bg-surface p-6"
-            >
-              <h3 className="text-[15px] font-semibold text-primary">{group.category}</h3>
-              <p className="text-[13.5px] leading-relaxed text-muted">{group.description}</p>
-            </Reveal>
-          ))}
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+          {techStack.map((group, index) => {
+            const Icon = icons[index];
+            return (
+              <Reveal
+                key={group.category}
+                delay={index * 0.06}
+                className="group relative flex flex-col gap-4 bg-white p-7 transition-colors duration-300 hover:bg-surface sm:last:col-span-2 lg:last:col-span-1"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-50 text-secondary transition-all duration-300 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white">
+                  <Icon size={21} strokeWidth={2} />
+                </span>
+                <h3 className="text-[1.05rem] font-bold text-primary">{group.category}</h3>
+                <p className="text-[14px] leading-relaxed text-muted">{group.description}</p>
+              </Reveal>
+            );
+          })}
         </div>
       </Container>
     </section>

@@ -1,59 +1,162 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Cloud,
+  Code2,
+  Globe,
+  Lightbulb,
+  ShieldCheck,
+  Smartphone,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/lib/data";
+import { cn } from "@/lib/utils";
+
+const icons: Record<string, LucideIcon> = {
+  "website-development": Globe,
+  "custom-software-development": Code2,
+  "mobile-app-development": Smartphone,
+  "cloud-solutions": Cloud,
+  "business-automation": Workflow,
+  cybersecurity: ShieldCheck,
+  "it-consulting": Lightbulb,
+};
+
+/**
+ * Bento layout (lg, 4 cols):
+ *   [ 0 0 ][ 1 ][ 2 ]
+ *   [ 0 0 ][ 3 ][ 4 ]
+ *   [ 5 5 ][ 6 6 ]
+ */
+const layout = [
+  "md:col-span-2 lg:col-span-2 lg:row-span-2",
+  "",
+  "",
+  "",
+  "",
+  "lg:col-span-2",
+  "lg:col-span-2",
+];
 
 export function Services() {
   return (
-    <section id="services" className="section-padding bg-white">
-      <Container className="flex flex-col gap-14 lg:gap-20">
+    <section id="services" className="section-padding relative bg-white">
+      <Container className="flex flex-col gap-12 lg:gap-16">
         <SectionHeading
-          eyebrow="What We Do"
-          title="Full-stack technology capability, under one roof"
-          description="From first line of code to production infrastructure, our teams cover the full range of what modern businesses need to build and stay competitive."
+          split
+          eyebrow="What we do"
+          title="Full-stack technology capability,"
+          highlight="under one roof."
+          description="From the first line of code to production infrastructure, our teams cover everything modern businesses need to build, launch, and stay competitive."
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <Reveal
-              key={service.slug}
-              delay={(index % 3) * 0.08}
-              className={
-                index === services.length - 1
-                  ? "md:col-span-2 md:mx-auto md:w-full md:max-w-[calc(50%-0.75rem)] lg:col-span-1 lg:col-start-2 lg:mx-0 lg:max-w-none"
-                  : undefined
-              }
-            >
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/30 hover:shadow-[0_24px_48px_-24px_rgba(15,23,42,0.16)]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
-                  <Image
-                    src={service.image}
-                    alt={`${service.title} — CoreSolutionLabz team at work`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                    loading="lazy"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/35 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
-                </div>
-                <div className="flex flex-1 flex-col gap-4 p-7">
-                  <h3 className="text-xl font-semibold text-primary">{service.title}</h3>
-                  <p className="flex-1 text-[15px] leading-relaxed text-muted">{service.description}</p>
-                  <ul className="flex flex-col gap-2 pt-1">
-                    {service.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-[13.5px] text-primary/80">
-                        <Check size={15} className="mt-0.5 shrink-0 text-accent" strokeWidth={2.5} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+        <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-5">
+          {services.map((service, index) => {
+            const Icon = icons[service.slug] ?? Code2;
+            const featured = index === 0;
+            const wide = index >= 5;
+            return (
+              <Reveal key={service.slug} delay={(index % 4) * 0.06} className={cn("h-auto w-[86%] shrink-0 snap-start md:h-full md:w-auto", layout[index])}>
+                {featured ? (
+                  <article className="group relative flex h-full min-h-[440px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white sm:p-9">
+                    <Image
+                      src={service.image}
+                      alt={`${service.title} at CoreSolutionLabz`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover opacity-70 transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
+                    <div className="relative flex flex-col gap-4">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-white">
+                          <Icon size={22} strokeWidth={2} />
+                        </span>
+                        <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11.5px] font-semibold uppercase tracking-wider text-white/80 backdrop-blur">
+                          Most requested
+                        </span>
+                      </div>
+                      <h3 className="text-[1.75rem] font-bold leading-tight text-white sm:text-[2.1rem]">
+                        {service.title}
+                      </h3>
+                      <p className="max-w-md text-[15px] leading-relaxed text-white/70">{service.description}</p>
+                      <ul className="flex flex-wrap gap-2 pt-1">
+                        {service.points.map((p) => (
+                          <li
+                            key={p}
+                            className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[12.5px] font-medium text-white/85 backdrop-blur"
+                          >
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ) : (
+                  <article
+                    className={cn(
+                      "group relative flex h-full flex-col gap-5 overflow-hidden rounded-[1.75rem] border border-border bg-surface p-7 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-secondary/25 hover:bg-white hover:shadow-[0_30px_60px_-30px_rgba(11,21,48,0.25)]",
+                      wide && "lg:flex-row lg:items-stretch lg:gap-7 lg:p-6"
+                    )}
+                  >
+                    {wide ? (
+                      <div className="relative hidden aspect-square w-[42%] shrink-0 overflow-hidden rounded-2xl lg:block">
+                        <Image
+                          src={service.image}
+                          alt=""
+                          fill
+                          sizes="20vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-1 flex-col gap-4">
+                      <div className="flex items-start justify-between">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-secondary shadow-soft transition-colors duration-300 group-hover:bg-secondary group-hover:text-white">
+                          <Icon size={21} strokeWidth={2} />
+                        </span>
+                        <span className="font-heading text-[13px] font-bold text-primary/25">
+                          0{index + 1}
+                        </span>
+                      </div>
+                      <h3 className="text-[1.2rem] font-bold leading-snug text-primary">{service.title}</h3>
+                      <p className="flex-1 text-[14.5px] leading-relaxed text-muted">{service.description}</p>
+                      <ul className="flex flex-col gap-2 border-t border-border pt-4">
+                        {service.points.map((p) => (
+                          <li key={p} className="flex items-start gap-2 text-[13.5px] font-medium text-primary/80">
+                            <Check size={15} className="mt-0.5 shrink-0 text-accent" strokeWidth={2.75} />
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                )}
+              </Reveal>
+            );
+          })}
         </div>
+
+        <Reveal className="flex flex-col items-start justify-between gap-5 rounded-[1.75rem] border border-dashed border-primary/15 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <p className="font-heading text-lg font-bold text-primary sm:text-xl">Not sure which service fits?</p>
+            <p className="text-[14.5px] text-muted">Tell us the problem — we&apos;ll recommend the right approach, free.</p>
+          </div>
+          <a
+            href="#contact"
+            className="group inline-flex items-center gap-2 text-[15px] font-semibold text-secondary"
+          >
+            Talk to an engineer
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-white transition-transform duration-300 group-hover:rotate-45">
+              <ArrowUpRight size={17} />
+            </span>
+          </a>
+        </Reveal>
       </Container>
     </section>
   );

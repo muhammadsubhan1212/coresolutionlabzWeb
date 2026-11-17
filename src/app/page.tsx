@@ -1,5 +1,4 @@
 import { Hero } from "@/components/sections/Hero";
-import { TrustedBy } from "@/components/sections/TrustedBy";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
@@ -16,7 +15,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustedBy />
       <Services />
       <About />
       <WhyChooseUs />

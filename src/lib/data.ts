@@ -3,8 +3,8 @@ export const siteConfig = {
   tagline: "Build • Innovate • Transform",
   description:
     "CoreSolutionLabz is a software engineering partner for ambitious companies — building websites, custom software, mobile apps, cloud infrastructure, automation, and security programs that hold up under real-world scale.",
-  url: "https://www.coresolutionlabz.com",
-  email: "hello@coresolutionlabz.com",
+  url: "https://www.coresolutionlabz.online",
+  email: "hello@coresolutionlabz.online",
   phone: "+92 312 2264055",
   phoneSecondary: "+92 319 6869553",
   whatsappNumber: "923122264055",

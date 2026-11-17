@@ -6,50 +6,92 @@ import { Reveal } from "@/components/ui/Reveal";
 import { projects } from "@/lib/data";
 
 export function Projects() {
+  const [featured, ...rest] = projects;
+
   return (
     <section id="portfolio" className="section-padding bg-surface">
-      <Container className="flex flex-col gap-14 lg:gap-20">
+      <Container className="flex flex-col gap-12 lg:gap-16">
         <SectionHeading
-          eyebrow="Featured Work"
-          title="Selected engagements across industries"
-          description="A representative look at the kind of engineering problems we're brought in to solve — from platforms to infrastructure to mobile."
+          split
+          eyebrow="Featured work"
+          title="Selected engagements"
+          highlight="across industries."
+          description="A representative look at the engineering problems we're brought in to solve — from platforms to infrastructure to mobile."
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.map((project, index) => (
-            <Reveal key={project.title} delay={(index % 2) * 0.1}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(15,23,42,0.16)]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} case study`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
-                      project.title.includes("Banking") ? "object-[center_65%]" : "object-center"
-                    }`}
-                    loading="lazy"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent opacity-60" />
-                  <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-secondary shadow-sm">
+        {/* Featured */}
+        <Reveal>
+          <article className="group grid grid-cols-1 overflow-hidden rounded-[1.75rem] bg-ink text-white lg:grid-cols-[1.2fr_1fr]">
+            <div className="relative aspect-[16/11] overflow-hidden lg:aspect-auto lg:min-h-[440px]">
+              <Image
+                src={featured.image}
+                alt={`${featured.title} case study`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/40" />
+            </div>
+            <div className="relative flex flex-col justify-center gap-5 p-7 sm:p-10 lg:p-12">
+              <div className="absolute right-0 top-0 h-56 w-56 rounded-full bg-secondary/30 blur-[90px]" />
+              <span className="relative w-fit rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-accent-300">
+                {featured.category}
+              </span>
+              <h3 className="relative text-[1.75rem] font-bold leading-tight text-white sm:text-[2.2rem]">
+                {featured.title}
+              </h3>
+              <p className="relative text-[15.5px] leading-relaxed text-white/65">{featured.description}</p>
+              <div className="relative flex flex-wrap gap-2">
+                {featured.tags.map((tag) => (
+                  <span key={tag} className="rounded-full border border-white/15 px-3 py-1 text-[12.5px] font-medium text-white/80">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="#contact"
+                className="relative mt-2 inline-flex w-fit items-center gap-2 text-[15px] font-semibold text-white"
+              >
+                Build something similar
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight size={17} />
+                </span>
+              </a>
+            </div>
+          </article>
+        </Reveal>
+
+        {/* Grid */}
+        <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-6 lg:gap-5">
+          {rest.map((project, index) => (
+            <Reveal
+              key={project.title}
+              delay={(index % 3) * 0.07}
+              className={`w-[85%] shrink-0 snap-start md:w-auto ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}
+            >
+              <article className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} case study`}
+                  fill
+                  sizes="(max-width: 768px) 85vw, (max-width: 1024px) 50vw, 33vw"
+                  className={`object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110 ${
+                    project.title.includes("Banking") ? "object-[center_65%]" : "object-center"
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/0 transition-opacity duration-500" />
+                <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition-all duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-primary">
+                  <ArrowUpRight size={18} />
+                </span>
+                <div className="relative flex flex-col gap-3 p-6">
+                  <span className="w-fit rounded-full bg-white/12 px-3 py-1 text-[11.5px] font-semibold text-accent-300 backdrop-blur">
                     {project.category}
                   </span>
-                </div>
-                <div className="flex flex-1 flex-col gap-3 p-7">
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-primary">
-                    {project.title}
-                    <ArrowUpRight
-                      size={17}
-                      className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-secondary"
-                    />
-                  </h3>
-                  <p className="text-[14.5px] leading-relaxed text-muted">{project.description}</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <h3 className="text-[1.3rem] font-bold leading-snug text-white">{project.title}</h3>
+                  <p className="text-[14px] leading-relaxed text-white/65">{project.description}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-border bg-surface px-3 py-1 text-[12px] font-medium text-primary/80"
-                      >
+                      <span key={tag} className="rounded-full border border-white/15 px-2.5 py-0.5 text-[11.5px] text-white/75">
                         {tag}
                       </span>
                     ))}

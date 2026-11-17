@@ -9,48 +9,64 @@ const icons: LucideIcon[] = [Users, TrendingUp, ShieldCheck, MessagesSquare];
 
 export function WhyChooseUs() {
   return (
-    <section className="section-padding bg-surface">
-      <Container className="flex flex-col gap-14 lg:gap-20">
+    <section className="section-padding relative isolate overflow-hidden bg-ink text-white">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="bg-grid mask-fade absolute inset-0 opacity-70" />
+        <div className="absolute -left-40 top-0 h-[480px] w-[480px] rounded-full bg-secondary/25 blur-[130px]" />
+        <div className="absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-accent/20 blur-[130px]" />
+      </div>
+
+      <Container className="flex flex-col gap-12 lg:gap-16">
         <SectionHeading
-          eyebrow="Why Choose Us"
-          title="A partner that behaves like part of your team"
-          description="We hold ourselves to the same standards our clients hold their own best engineers to — because that's exactly the bar we set internally."
+          split
+          tone="dark"
+          eyebrow="Why choose us"
+          title="A partner that behaves like"
+          highlight="part of your team."
+          description="We hold ourselves to the same standard our clients hold their best engineers to — because that's exactly the bar we set internally."
         />
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.15fr] lg:gap-5">
+          <Reveal direction="right" className="relative min-h-[340px] overflow-hidden rounded-[1.75rem] lg:min-h-0">
+            <Image
+              src={photos.whyChooseUs}
+              alt="CoreSolutionLabz professionals collaborating in a meeting"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover object-[center_15%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 sm:p-8">
+              <span className="w-fit rounded-full bg-accent px-3 py-1 text-[11.5px] font-bold uppercase tracking-wider text-ink">
+                No middlemen
+              </span>
+              <p className="max-w-sm font-heading text-[1.35rem] font-bold leading-snug text-white sm:text-[1.6rem]">
+                Direct access to the engineers building your product.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
             {whyChooseUs.map((item, index) => {
               const Icon = icons[index];
               return (
-                <Reveal key={item.title} delay={index * 0.08} className="flex flex-col gap-3.5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/5 text-secondary">
-                    <Icon size={20} strokeWidth={2} />
+                <Reveal
+                  key={item.title}
+                  delay={index * 0.07}
+                  className="group flex flex-col gap-4 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 transition-colors duration-500 hover:border-white/20 hover:bg-white/[0.07] sm:p-7"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary to-accent text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.8)]">
+                      <Icon size={21} strokeWidth={2} />
+                    </span>
+                    <span className="font-heading text-[13px] font-bold text-white/25">0{index + 1}</span>
                   </div>
-                  <h3 className="text-[17px] font-semibold text-primary">{item.title}</h3>
-                  <p className="text-[14.5px] leading-relaxed text-muted">{item.description}</p>
+                  <h3 className="text-[1.1rem] font-bold leading-snug text-white">{item.title}</h3>
+                  <p className="text-[14.5px] leading-relaxed text-white/60">{item.description}</p>
                 </Reveal>
               );
             })}
           </div>
-
-          <Reveal direction="left" className="relative">
-            <div className="relative overflow-hidden rounded-2xl shadow-[0_28px_60px_-24px_rgba(15,23,42,0.28)]">
-              <div className="relative aspect-[4/5] w-full sm:aspect-[3/4] lg:aspect-[4/5]">
-                <Image
-                  src={photos.whyChooseUs}
-                  alt="CoreSolutionLabz professionals collaborating in a meeting"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="object-cover object-[center_15%]"
-                  loading="lazy"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/10 to-transparent" />
-                <p className="absolute bottom-0 left-0 right-0 p-6 text-[14px] font-medium leading-snug text-white sm:p-8 sm:text-[15px]">
-                  Direct access to the engineers building your product — no account-manager layers.
-                </p>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </Container>
     </section>

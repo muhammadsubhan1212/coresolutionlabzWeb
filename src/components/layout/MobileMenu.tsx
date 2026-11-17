@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, X } from "lucide-react";
 import { navLinks, siteConfig } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 
@@ -11,10 +11,12 @@ export function MobileMenu({
   open,
   onClose,
   triggerRef,
+  linkHref = (h) => h,
 }: {
   open: boolean;
   onClose: () => void;
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
+  linkHref?: (href: string) => string;
 }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -51,68 +53,84 @@ export function MobileMenu({
   return (
     <AnimatePresence>
       {open ? (
-        <>
-          <motion.div
-            className="fixed inset-0 z-[60] bg-primary/40 backdrop-blur-[2px] lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={onClose}
-            aria-hidden="true"
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            className="fixed inset-y-0 right-0 z-[70] flex h-full w-[86%] max-w-sm flex-col bg-white shadow-2xl lg:hidden"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="flex items-center justify-between border-b border-border px-6 py-6">
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink text-white lg:hidden"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_100%_0%,rgba(37,99,235,0.35),transparent_60%),radial-gradient(ellipse_60%_40%_at_0%_100%,rgba(14,165,165,0.25),transparent_60%)]" />
+
+          <div className="relative flex items-center justify-between px-5 pt-5">
+            <div className="flex items-center gap-2.5">
               <Image
                 src="/assets/logo/icon-full-color.png"
-                alt={siteConfig.name}
+                alt=""
                 width={36}
                 height={36}
                 className="h-8 w-8"
               />
-              <button
-                ref={closeButtonRef}
-                type="button"
+              <span className="font-heading text-[17px] font-extrabold tracking-tight">
+                Core<span className="text-secondary-400">Solution</span>Labz
+              </span>
+            </div>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-primary"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <nav aria-label="Mobile primary" className="relative flex flex-1 flex-col px-5 pt-10">
+            {navLinks.map((link, index) => (
+              <motion.a
+                key={link.href}
+                href={linkHref(link.href)}
                 onClick={onClose}
-                aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-primary transition-colors duration-200 hover:border-secondary hover:text-secondary"
+                className="group flex items-center justify-between border-b border-white/10 py-4"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.06 + index * 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
-                <X size={18} />
-              </button>
-            </div>
+                <span className="flex items-baseline gap-4">
+                  <span className="font-heading text-xs font-semibold text-white/35">
+                    0{index + 1}
+                  </span>
+                  <span className="font-heading text-[28px] font-bold tracking-tight">{link.label}</span>
+                </span>
+                <ArrowUpRight size={22} className="text-white/40 transition-colors group-hover:text-accent-300" />
+              </motion.a>
+            ))}
+          </nav>
 
-            <nav aria-label="Mobile primary" className="flex flex-1 flex-col gap-1 px-6 py-8">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={onClose}
-                  className="border-b border-border py-4 text-lg font-medium text-primary transition-colors duration-200 hover:text-secondary"
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.08 + index * 0.05 }}
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </nav>
-
-            <div className="border-t border-border px-6 py-6">
-              <Button href="#contact" onClick={onClose} className="w-full" size="lg">
-                Get Free Consultation
-              </Button>
+          <motion.div
+            className="relative flex flex-col gap-4 px-5 pb-8 pt-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35 }}
+          >
+            <div className="flex flex-col gap-2 text-[14.5px] text-white/70">
+              <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2.5">
+                <Mail size={16} className="text-accent-300" /> {siteConfig.email}
+              </a>
+              <a href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2.5">
+                <Phone size={16} className="text-accent-300" /> {siteConfig.phone}
+              </a>
             </div>
+            <Button href={linkHref("#contact")} onClick={onClose} className="w-full" size="lg">
+              Start a project
+              <ArrowUpRight size={18} />
+            </Button>
           </motion.div>
-        </>
+        </motion.div>
       ) : null}
     </AnimatePresence>
   );

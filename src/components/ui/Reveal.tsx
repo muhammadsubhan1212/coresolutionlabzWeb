@@ -8,7 +8,7 @@ type RevealProps = {
   className?: string;
   delay?: number;
   direction?: "up" | "none" | "left" | "right";
-  as?: "div" | "span";
+  as?: "div" | "span" | "li";
 };
 
 const distanceMap = {
@@ -37,7 +37,7 @@ export function Reveal({
     },
   };
 
-  const MotionTag = as === "span" ? motion.span : motion.div;
+  const MotionTag = as === "span" ? motion.span : as === "li" ? motion.li : motion.div;
 
   return (
     <MotionTag

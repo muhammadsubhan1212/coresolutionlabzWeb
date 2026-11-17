@@ -1,48 +1,81 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/Button";
 import { processSteps } from "@/lib/data";
 
 export function Process() {
   return (
     <section id="process" className="section-padding bg-white">
-      <Container className="flex flex-col gap-14 lg:gap-20">
-        <SectionHeading
-          eyebrow="How We Work"
-          title="A disciplined process, from first call to long-term support"
-          description="No black boxes. Every engagement follows the same proven structure, adapted to the scale and complexity of your project."
-        />
+      <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        {/* Sticky intro */}
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <div className="flex flex-col gap-6">
+            <Reveal>
+              <Eyebrow>How we work</Eyebrow>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="text-balance text-[2rem] font-bold leading-[1.1] text-primary sm:text-[2.6rem] lg:text-[3rem]">
+                A disciplined process, <span className="text-gradient-dark">first call to long-term support.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="max-w-md text-[15.5px] leading-relaxed text-muted sm:text-[16.5px]">
+                No black boxes. Every engagement follows the same proven structure, adapted to the
+                scale and complexity of your project.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15} className="relative mt-2 hidden aspect-[16/11] overflow-hidden rounded-[1.5rem] lg:block">
+              <Image
+                src={processSteps[0].image}
+                alt="Team planning a software project"
+                fill
+                sizes="35vw"
+                className="object-cover"
+              />
+            </Reveal>
+            <Reveal delay={0.2}>
+              <Button href="#contact" variant="secondary">
+                Start with a discovery call
+                <ArrowRight size={17} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
+              </Button>
+            </Reveal>
+          </div>
+        </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Timeline */}
+        <ol className="relative flex flex-col">
+          <span
+            className="absolute bottom-10 left-[23px] top-10 w-px bg-gradient-to-b from-secondary via-accent to-secondary/10 sm:left-[27px]"
+            aria-hidden="true"
+          />
           {processSteps.map((item, index) => (
-            <Reveal
-              key={item.step}
-              delay={(index % 3) * 0.08}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.14)]"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
-                <Image
-                  src={item.image}
-                  alt={`${item.title} — ${item.step}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
-                    item.step === "04" ? "object-[center_70%]" : "object-center"
-                  }`}
-                  loading="lazy"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 font-heading text-xs font-bold tracking-widest text-secondary shadow-sm">
+            <Reveal as="li" key={item.step} delay={index * 0.04} className="group relative flex gap-5 pb-5 sm:gap-7">
+              <>
+                <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-white bg-primary font-heading text-[13px] font-bold text-white shadow-soft transition-colors duration-300 group-hover:bg-secondary sm:h-14 sm:w-14 sm:text-sm">
                   {item.step}
                 </span>
-              </div>
-              <div className="flex flex-col gap-2.5 p-6">
-                <h3 className="text-[19px] font-semibold text-primary">{item.title}</h3>
-                <p className="text-[14.5px] leading-relaxed text-muted">{item.description}</p>
-              </div>
+                <div className="flex flex-1 flex-col gap-4 rounded-[1.5rem] border border-border bg-surface p-5 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:border-secondary/20 group-hover:bg-white group-hover:shadow-soft sm:flex-row sm:items-center sm:p-6">
+                  <div className="flex flex-1 flex-col gap-2">
+                    <h3 className="text-[1.15rem] font-bold text-primary sm:text-[1.25rem]">{item.title}</h3>
+                    <p className="text-[14.5px] leading-relaxed text-muted">{item.description}</p>
+                  </div>
+                  <div className="relative hidden h-24 w-32 shrink-0 overflow-hidden rounded-xl sm:block">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="128px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  </div>
+                </div>
+              </>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </Container>
     </section>
   );
