@@ -9,7 +9,8 @@ export const siteConfig = {
   phoneSecondary: "+92 319 6869553",
   whatsappNumber: "923122264055",
   location: "Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33, Karachi, Pakistan 74700",
-  founder: "Muhammad Awais",
+  founders: ["Muhammad Subhan", "Saud Ashfaq"],
+  foundersTitle: "Founders & CEOs",
 };
 
 export const socialLinks = {

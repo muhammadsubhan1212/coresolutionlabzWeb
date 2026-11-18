@@ -14,6 +14,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { MobileSlider } from "@/components/ui/MobileSlider";
 import { services } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -55,13 +56,14 @@ export function Services() {
           description="From the first line of code to production infrastructure, our teams cover everything modern businesses need to build, launch, and stay competitive."
         />
 
-        <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-5">
+        <Reveal>
+          <MobileSlider label="Services" className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-5">
           {services.map((service, index) => {
             const Icon = icons[service.slug] ?? Code2;
             const featured = index === 0;
             const wide = index >= 5;
             return (
-              <Reveal key={service.slug} delay={(index % 4) * 0.06} className={cn("h-auto w-[86%] shrink-0 snap-start md:h-full md:w-auto", layout[index])}>
+              <div key={service.slug} className={cn("h-auto w-[86%] shrink-0 snap-start md:h-full md:w-auto", layout[index])}>
                 {featured ? (
                   <article className="group relative flex h-full min-h-[440px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white sm:p-9">
                     <Image
@@ -137,10 +139,11 @@ export function Services() {
                     </div>
                   </article>
                 )}
-              </Reveal>
+              </div>
             );
           })}
-        </div>
+          </MobileSlider>
+        </Reveal>
 
         <Reveal className="flex flex-col items-start justify-between gap-5 rounded-[1.75rem] border border-dashed border-primary/15 p-6 sm:flex-row sm:items-center sm:p-8">
           <div>

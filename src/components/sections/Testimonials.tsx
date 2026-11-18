@@ -2,6 +2,7 @@ import { Quote } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { MobileSlider } from "@/components/ui/MobileSlider";
 import { testimonials } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -16,11 +17,12 @@ export function Testimonials() {
           description="Direct feedback from the founders, CTOs, and operators we've partnered with on long-term engagements."
         />
 
-        <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:gap-5">
+        <Reveal>
+          <MobileSlider label="Client testimonials" className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:gap-5">
           {testimonials.map((t, index) => {
             const dark = index === 0 || index === 3;
             return (
-              <Reveal key={t.name} delay={(index % 2) * 0.08} className="w-[86%] shrink-0 snap-start md:w-auto">
+              <div key={t.name} className="w-[86%] shrink-0 snap-start md:w-auto">
                 <figure
                   className={cn(
                     "relative flex h-full flex-col gap-6 overflow-hidden rounded-[1.75rem] p-7 sm:p-9",
@@ -63,10 +65,11 @@ export function Testimonials() {
                     </div>
                   </figcaption>
                 </figure>
-              </Reveal>
+              </div>
             );
           })}
-        </div>
+          </MobileSlider>
+        </Reveal>
       </Container>
     </section>
   );

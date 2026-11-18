@@ -41,16 +41,29 @@ export function About() {
                 />
               </div>
             </div>
-            <div className="absolute left-4 top-4 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-4 shadow-soft backdrop-blur sm:left-6 sm:top-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary font-heading text-[15px] font-extrabold text-white">
-                {siteConfig.founder
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
+            <div className="absolute left-4 right-4 top-4 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-4 shadow-soft backdrop-blur sm:left-6 sm:right-auto sm:top-6">
+              <span className="flex -space-x-2.5">
+                {siteConfig.founders.map((name, i) => (
+                  <span
+                    key={name}
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-white font-heading text-[14px] font-extrabold text-white ${
+                      i === 0 ? "bg-primary" : "bg-secondary"
+                    }`}
+                  >
+                    {name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
+                  </span>
+                ))}
               </span>
               <span className="flex flex-col">
-                <span className="text-[13.5px] font-bold text-primary">{siteConfig.founder}</span>
-                <span className="text-[12px] text-muted">Founder, {siteConfig.name}</span>
+                <span className="text-balance text-[13.5px] font-bold leading-tight text-primary">
+                  {siteConfig.founders.join(" & ")}
+                </span>
+                <span className="text-[12px] text-muted">
+                  {siteConfig.foundersTitle}, {siteConfig.name}
+                </span>
               </span>
             </div>
           </div>

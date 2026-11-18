@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { MobileSlider } from "@/components/ui/MobileSlider";
 import { projects } from "@/lib/data";
 
 export function Projects() {
@@ -62,12 +63,11 @@ export function Projects() {
         </Reveal>
 
         {/* Grid */}
-        <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-6 lg:gap-5">
+        <Reveal>
+          <MobileSlider label="Projects" className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-6 lg:gap-5">
           {rest.map((project, index) => (
-            <Reveal
-              key={project.title}
-              delay={(index % 3) * 0.07}
-              className={`w-[85%] shrink-0 snap-start md:w-auto ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}
+            <div
+              key={project.title} className={`w-[85%] shrink-0 snap-start md:w-auto ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}
             >
               <article className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink">
                 <Image
@@ -98,9 +98,10 @@ export function Projects() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </div>
           ))}
-        </div>
+          </MobileSlider>
+        </Reveal>
       </Container>
     </section>
   );
