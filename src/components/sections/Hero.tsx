@@ -74,16 +74,14 @@ export function Hero() {
             </motion.p>
           </div>
 
-          <motion.p
-            {...fadeUp(0.18)}
-            className="max-w-lg text-balance text-[15.5px] leading-relaxed text-white/60 sm:text-[17px]"
-          >
+          {/* LCP text: render immediately without entrance animation */}
+          <p className="max-w-lg text-balance text-[15.5px] leading-relaxed text-white/60 sm:text-[17px]">
             CoreSolutionLabz helps businesses design, develop, and scale
             digital solutions. From professional website development and
             custom software to mobile applications, business automation,
             and cloud infrastructure, we deliver reliable technology
             built around your business goals.
-          </motion.p>
+          </p>
 
           <motion.div
             {...fadeUp(0.24)}
