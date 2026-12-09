@@ -24,10 +24,10 @@ const inter = Inter({
 });
 
 const seoTitle =
-  "CoreSolutionLabz | Custom Software & Web Development";
+  "Custom Software & Web Development Company | CoreSolutionLabz";
 
 const seoDescription =
-  "CoreSolutionLabz designs and develops custom software, professional websites, mobile applications, business automation, and cloud solutions to help businesses grow.";
+  "CoreSolutionLabz builds custom software, professional websites, mobile applications, and business automation solutions to help businesses streamline operations and grow.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   description: seoDescription,
 
   applicationName: siteConfig.name,
+  category: "Technology",
 
   keywords: [
     "custom software development",
@@ -58,6 +59,16 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
+
+  alternates: {
+    canonical: "/",
+  },
+
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 
   icons: {
     icon: "/assets/logo/icon-full-color.png",
