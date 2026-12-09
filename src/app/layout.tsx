@@ -29,6 +29,36 @@ const seoTitle =
 const seoDescription =
   "CoreSolutionLabz builds custom software, professional websites, mobile applications, and business automation solutions to help businesses streamline operations and grow.";
 
+// Structured Data for Search Engines
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/assets/logo/icon-full-color.png`,
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
+    description: seoDescription,
+    sameAs: [
+      "https://www.facebook.com/profile.php?id=61591839523492",
+      "https://www.linkedin.com/company/core-solutions-labz",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    inLanguage: "en",
+  },
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
 
@@ -143,6 +173,16 @@ export default function RootLayout({
         </SmoothScrollProvider>
 
         <FloatingWidgets />
+
+        {/* Organization and Website Structured Data */}
+        <Script
+          id="structured-data"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
 
         {/* Google Analytics 4 */}
         <Script
