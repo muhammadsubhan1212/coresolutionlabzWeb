@@ -23,54 +23,81 @@ const inter = Inter({
   display: "swap",
 });
 
+const seoTitle =
+  "CoreSolutionLabz | Custom Software & Web Development";
+
+const seoDescription =
+  "CoreSolutionLabz designs and develops custom software, professional websites, mobile applications, business automation, and cloud solutions to help businesses grow.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+
   title: {
-    default: `${siteConfig.name} | Build · Innovate · Transform`,
+    default: seoTitle,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+
+  description: seoDescription,
+
+  applicationName: siteConfig.name,
+
   keywords: [
     "custom software development",
-    "website development company",
+    "software development company",
+    "web development company",
+    "website design and development",
     "mobile app development",
-    "cloud solutions",
     "business automation",
-    "cybersecurity services",
+    "cloud solutions",
+    "UI UX design",
     "IT consulting",
-    "UI/UX design agency",
+    "cybersecurity services",
     "digital transformation",
   ],
+
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
+  publisher: siteConfig.name,
+
   icons: {
     icon: "/assets/logo/icon-full-color.png",
     apple: "/assets/logo/icon-full-color.png",
   },
+
   openGraph: {
     type: "website",
+    locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} | Build · Innovate · Transform`,
-    description: siteConfig.description,
     siteName: siteConfig.name,
+    title: seoTitle,
+    description: seoDescription,
     images: [
       {
         url: "/assets/photos/team-modern-office.jpeg",
         width: 1376,
         height: 768,
-        alt: siteConfig.name,
+        alt: "CoreSolutionLabz software development team",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Build · Innovate · Transform`,
-    description: siteConfig.description,
+    title: seoTitle,
+    description: seoDescription,
     images: ["/assets/photos/team-modern-office.jpeg"],
   },
+
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -96,9 +123,11 @@ export default function RootLayout({
 
         <SmoothScrollProvider>
           <Header />
+
           <main id="main-content" className="flex-1">
             {children}
           </main>
+
           <Footer />
         </SmoothScrollProvider>
 
