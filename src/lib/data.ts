@@ -1,14 +1,16 @@
+
 export const siteConfig = {
   name: "CoreSolutionLabz",
   tagline: "Build • Innovate • Transform",
   description:
-    "CoreSolutionLabz is a software engineering partner for ambitious companies — building websites, custom software, mobile apps, cloud infrastructure, automation, and security programs that hold up under real-world scale.",
+    "CoreSolutionLabz is a software development company providing website development, custom software, mobile app development, cloud solutions, business automation, and cybersecurity services for businesses.",
   url: "https://www.coresolutionlabz.online",
   email: "hello@coresolutionlabz.online",
   phone: "+92 312 2264055",
   phoneSecondary: "+92 319 6869553",
   whatsappNumber: "923122264055",
-  location: "Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33, Karachi, Pakistan 74700",
+  location:
+    "Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33, Karachi, Pakistan 74700",
   founders: ["Muhammad Subhan", "Saud Ashfaq"],
   foundersTitle: "Founders & CEOs",
 };
@@ -84,63 +86,91 @@ export const services: Service[] = [
     title: "Website Development",
     shortTitle: "Website",
     description:
-      "Marketing sites, web platforms, and portals engineered for speed, clarity, and conversion — built on modern frameworks and maintained for the long run.",
+      "Professional website development for businesses, including responsive corporate websites, landing pages, web platforms, and CMS-powered solutions designed for performance, usability, and search visibility.",
     image: "/assets/photos/responsive-website-devices.jpeg",
-    points: ["Responsive front-end engineering", "CMS & headless architecture", "Performance-first builds"],
+    points: [
+      "Responsive website design and development",
+      "CMS and headless architecture",
+      "Website performance and SEO optimization",
+    ],
   },
   {
     slug: "custom-software-development",
     title: "Custom Software Development",
     shortTitle: "Software",
     description:
-      "Bespoke applications and internal tools shaped around your workflows, not the other way around — built to scale as your operation grows.",
+      "Custom software development for businesses that need solutions tailored to their workflows, including web applications, internal management systems, business platforms, and API integrations.",
     image: "/assets/photos/developer-writing-software.jpeg",
-    points: ["Product & platform engineering", "Legacy modernization", "API & systems integration"],
+    points: [
+      "Custom web applications and platforms",
+      "Business management systems",
+      "API development and systems integration",
+    ],
   },
   {
     slug: "mobile-app-development",
     title: "Mobile App Development",
     shortTitle: "Mobile",
     description:
-      "Native and cross-platform mobile experiences designed for retention, built for reliability, and shipped on schedule to iOS and Android.",
+      "Mobile app development for iOS and Android, including native and cross-platform applications designed around user experience, application performance, reliability, and business requirements.",
     image: "/assets/photos/professional-business-mobile.jpeg",
-    points: ["iOS & Android native development", "Cross-platform mobile engineering", "App store readiness"],
+    points: [
+      "iOS and Android application development",
+      "Cross-platform mobile applications",
+      "Mobile app testing and deployment",
+    ],
   },
   {
     slug: "cloud-solutions",
     title: "Cloud Solutions",
     shortTitle: "Cloud",
     description:
-      "Cloud architecture, migration, and managed infrastructure that reduces cost, improves resilience, and scales cleanly with demand.",
+      "Cloud solutions covering infrastructure architecture, application deployment, cloud migration, and optimization to help businesses improve system reliability, performance, and scalability.",
     image: "/assets/photos/technology-service-ecosystem.jpeg",
-    points: ["Cloud architecture across major providers", "Migration & modernization", "Cost & performance optimization"],
+    points: [
+      "Cloud architecture and infrastructure",
+      "Cloud migration and modernization",
+      "Infrastructure performance optimization",
+    ],
   },
   {
     slug: "business-automation",
     title: "Business Automation",
     shortTitle: "Automation",
     description:
-      "Workflow and process automation that removes manual overhead, reduces error, and frees your team to focus on higher-value work.",
+      "Business process automation solutions that connect applications, streamline repetitive workflows, reduce manual tasks, and help teams improve operational efficiency.",
     image: "/assets/photos/professionals-reviewing-automation.jpeg",
-    points: ["Workflow automation", "RPA & integration pipelines", "Operational tooling"],
+    points: [
+      "Business workflow automation",
+      "RPA and application integrations",
+      "Custom operational tools",
+    ],
   },
   {
     slug: "cybersecurity",
     title: "Cybersecurity",
     shortTitle: "Security",
     description:
-      "Security architecture, audits, and monitoring that protect your systems and data without slowing down your engineering teams.",
+      "Cybersecurity solutions focused on identifying security weaknesses, strengthening infrastructure, improving access controls, and building secure software and technology environments.",
     image: "/assets/photos/professional-database-review.jpeg",
-    points: ["Security audits & hardening", "Zero-trust architecture", "Compliance readiness"],
+    points: [
+      "Security assessments and system hardening",
+      "Access control and security architecture",
+      "Security monitoring and risk reduction",
+    ],
   },
   {
     slug: "it-consulting",
     title: "IT Consulting",
     shortTitle: "Consulting",
     description:
-      "Strategic technology guidance for teams making critical infrastructure, architecture, and digital transformation decisions.",
+      "IT consulting services that help businesses evaluate technology options, plan software projects, modernize existing systems, and make informed architecture and infrastructure decisions.",
     image: "/assets/photos/consultants-project-discussion.jpeg",
-    points: ["Technology roadmapping", "Digital transformation strategy", "Architecture review"],
+    points: [
+      "Technology planning and roadmapping",
+      "Digital transformation consulting",
+      "Software architecture assessment",
+    ],
   },
 ];
 
@@ -155,22 +185,22 @@ export const whyChooseUs = [
   {
     title: "Senior engineering, from day one",
     description:
-      "Every engagement is led by senior engineers and architects — not routed through junior benches. You get accountability and depth from the first conversation.",
+      "Our approach puts experienced engineering and technical decision-making at the centre of every engagement, with direct accountability throughout the project.",
   },
   {
     title: "Built to scale, not just to ship",
     description:
-      "We design systems for what your business becomes, not just what it is today. Architecture decisions are made with growth, maintainability, and cost in mind.",
+      "We develop software with long-term performance, maintainability, and business growth in mind, making architecture decisions around your current and future requirements.",
   },
   {
     title: "Security and reliability by default",
     description:
-      "Every build follows secure engineering practices, thorough testing, and documented handover — so nothing is a black box once we're done.",
+      "We prioritize secure development practices, appropriate testing, and documented handovers to help ensure your software is reliable and maintainable.",
   },
   {
     title: "Transparent process, real communication",
     description:
-      "Clear timelines, honest estimates, and direct access to the people building your product. No account-manager layers, no surprises.",
+      "We keep clients informed through clear project discussions, realistic estimates, regular updates, and direct communication with the people working on their solutions.",
   },
 ];
 
@@ -178,37 +208,43 @@ export const processSteps = [
   {
     step: "01",
     title: "Discovery & Strategy",
-    description: "We study your business goals, users, and constraints to define scope, priorities, and success metrics before any code is written.",
+    description:
+      "We understand your business goals, project requirements, target users, and technical constraints to define the scope, priorities, and objectives before development begins.",
     image: "/assets/photos/team-planning-project.jpeg",
   },
   {
     step: "02",
     title: "Architecture & Design",
-    description: "System architecture, UX flows, and interface design are mapped out and validated with you before development begins.",
+    description:
+      "We plan the software architecture, user journeys, technical structure, and interface design, validating the proposed solution with you before implementation.",
     image: "/assets/photos/professionals-reviewing-project.jpeg",
   },
   {
     step: "03",
-    title: "Engineering & Build",
-    description: "Iterative development in short cycles, with regular demos, code review, and continuous integration throughout the build.",
+    title: "Engineering & Development",
+    description:
+      "We build your website, application, or software platform through structured development cycles, with regular progress reviews, code quality checks, and integration.",
     image: "/assets/photos/developer-responsive-web.jpeg",
   },
   {
     step: "04",
-    title: "Quality & Testing",
-    description: "Rigorous functional, performance, and security testing to make sure what we ship holds up under real-world conditions.",
+    title: "Quality Assurance & Testing",
+    description:
+      "We test functionality, usability, performance, and relevant security requirements to identify issues and prepare the solution for deployment.",
     image: "/assets/photos/developer-mobile-testing.jpeg",
   },
   {
     step: "05",
     title: "Launch & Deployment",
-    description: "Controlled, zero-drama releases with monitoring, rollback plans, and documentation handed over clean.",
+    description:
+      "We prepare and deploy the completed solution, configure the required infrastructure, and provide the documentation and handover needed for launch.",
     image: "/assets/photos/analyst-presenting-bi.jpeg",
   },
   {
     step: "06",
     title: "Support & Growth",
-    description: "Ongoing support, monitoring, and iteration so your platform keeps pace with your business after launch.",
+    description:
+      "After launch, we can continue supporting your solution through maintenance, monitoring, improvements, and additional development as your business requirements evolve.",
     image: "/assets/photos/professional-business-software.jpeg",
   },
 ];
@@ -225,42 +261,48 @@ export const projects: Project[] = [
   {
     title: "Enterprise Web Platform",
     category: "Website Development",
-    description: "A high-performance corporate platform rebuilt for speed, clarity, and search visibility across the client's key markets.",
+    description:
+      "A high-performance corporate web platform rebuilt to improve website speed, user experience, content clarity, and search visibility across the client's target markets.",
     image: "/assets/photos/developer-responsive-web.jpeg",
     tags: ["Modern Web Stack", "Headless CMS", "SEO"],
   },
   {
     title: "Operations Management Suite",
     category: "Custom Software",
-    description: "An internal platform that replaced several disconnected spreadsheets with a single source of truth for operations and reporting.",
+    description:
+      "A custom operations management platform that replaced disconnected spreadsheets with a centralized system for managing operational information and business reporting.",
     image: "/assets/photos/professional-business-software.jpeg",
     tags: ["Custom Platform", "Dashboards", "Integrations"],
   },
   {
     title: "Consumer Banking App",
     category: "Mobile App Development",
-    description: "A cross-platform banking companion app built with biometric security, offline resilience, and consistently strong app store reviews.",
+    description:
+      "A cross-platform banking application developed with biometric security features, offline resilience, and a focus on consistent performance and user experience.",
     image: "/assets/photos/developer-mobile-testing.jpeg",
     tags: ["Cross-Platform Mobile", "Fintech", "Security"],
   },
   {
     title: "Cloud Infrastructure Migration",
     category: "Cloud Solutions",
-    description: "A full migration from on-premise servers to a scalable, cost-optimized, and highly available cloud architecture.",
+    description:
+      "An infrastructure migration project that moved on-premise systems to a scalable cloud architecture, with an emphasis on availability, resource optimization, and operational reliability.",
     image: "/assets/photos/professional-digital-interface.jpeg",
     tags: ["Cloud Architecture", "DevOps", "Cost Optimization"],
   },
   {
     title: "Warehouse Automation Pipeline",
     category: "Business Automation",
-    description: "An automated fulfillment workflow that significantly cut manual order processing time and reduced fulfillment errors.",
+    description:
+      "An automated warehouse fulfillment workflow designed to reduce manual order processing, streamline logistics operations, and minimize fulfillment errors.",
     image: "/assets/photos/professionals-reviewing-automation.jpeg",
     tags: ["Workflow Automation", "RPA", "Logistics"],
   },
   {
     title: "Zero-Trust Security Overhaul",
     category: "Cybersecurity",
-    description: "A ground-up security architecture redesign, from identity access to encrypted data pipelines, for a regulated services provider.",
+    description:
+      "A security architecture improvement project covering identity and access management, encrypted data pipelines, and security controls for a regulated services provider.",
     image: "/assets/photos/professional-database-review.jpeg",
     tags: ["Zero Trust", "Compliance", "Monitoring"],
   },
@@ -274,23 +316,28 @@ export type TechCapability = {
 export const techStack: TechCapability[] = [
   {
     category: "Frontend Engineering",
-    description: "Modern, component-based frameworks for fast, accessible web and product interfaces.",
+    description:
+      "Modern frontend frameworks and component-based development approaches for responsive, accessible, and high-performance websites and application interfaces.",
   },
   {
     category: "Backend & APIs",
-    description: "Scalable service architectures across widely-used enterprise and open-source frameworks.",
+    description:
+      "Backend development and API engineering for business applications, data processing, application integrations, and scalable software services.",
   },
   {
     category: "Mobile Development",
-    description: "Native and cross-platform engineering for polished iOS and Android experiences.",
+    description:
+      "Native and cross-platform mobile application development for iOS and Android, with a focus on usability, performance, and maintainability.",
   },
   {
     category: "Cloud & Infrastructure",
-    description: "Cloud-native architecture, containerization, and infrastructure automation across major providers.",
+    description:
+      "Cloud infrastructure, application deployment, containerization, and infrastructure automation to support reliable software delivery.",
   },
   {
     category: "Data & Storage",
-    description: "Relational, NoSQL, and caching systems matched to your workload and scale.",
+    description:
+      "Database and data storage solutions, including relational databases, NoSQL systems, and caching technologies selected around application requirements.",
   },
 ];
 
@@ -300,14 +347,46 @@ export type Industry = {
 };
 
 export const industries: Industry[] = [
-  { name: "Finance & Fintech", description: "Secure, compliant platforms for banking, payments, and investment products." },
-  { name: "Healthcare", description: "HIPAA-aware systems for providers, clinics, and health-tech platforms." },
-  { name: "Retail & E-commerce", description: "High-conversion storefronts and inventory systems built for scale." },
-  { name: "Logistics & Supply Chain", description: "Real-time tracking, routing, and fulfillment automation." },
-  { name: "Real Estate", description: "Listing platforms, CRMs, and portals for property and asset management." },
-  { name: "Education", description: "Learning platforms and administrative systems for institutions and edtech." },
-  { name: "Manufacturing", description: "Operational software and IoT integration for production environments." },
-  { name: "Government & Public Sector", description: "Secure, accessible digital services built to compliance standards." },
+  {
+    name: "Finance & Fintech",
+    description:
+      "Software solutions for financial services, banking platforms, payment systems, and financial technology products.",
+  },
+  {
+    name: "Healthcare",
+    description:
+      "Digital platforms and software solutions for healthcare providers, clinics, medical operations, and health technology businesses.",
+  },
+  {
+    name: "Retail & E-commerce",
+    description:
+      "E-commerce websites, online storefronts, inventory systems, and digital platforms for retail businesses.",
+  },
+  {
+    name: "Logistics & Supply Chain",
+    description:
+      "Software for logistics operations, shipment tracking, routing, warehouse management, and supply chain workflows.",
+  },
+  {
+    name: "Real Estate",
+    description:
+      "Property listing platforms, real estate portals, management applications, and digital solutions for property businesses.",
+  },
+  {
+    name: "Education",
+    description:
+      "Learning management platforms, educational applications, and administrative software for educational institutions.",
+  },
+  {
+    name: "Manufacturing",
+    description:
+      "Operational software, production management systems, and technology integrations for manufacturing environments.",
+  },
+  {
+    name: "Government & Public Sector",
+    description:
+      "Digital platforms and software solutions supporting public services, administrative workflows, and organizational operations.",
+  },
 ];
 
 export type Testimonial = {
@@ -345,33 +424,53 @@ export const testimonials: Testimonial[] = [
 
 export const faqs = [
   {
-    question: "What industries do you work with?",
+    question: "What software development services does CoreSolutionLabz offer?",
     answer:
-      "We work across finance, healthcare, retail, logistics, real estate, education, manufacturing, and the public sector — anywhere software, cloud, or security infrastructure needs to be engineered to a high standard.",
+      "CoreSolutionLabz provides website development, custom software development, mobile app development, cloud solutions, business automation, cybersecurity, and IT consulting. We work with businesses to understand their requirements and develop technology solutions suited to their needs.",
   },
   {
-    question: "How is a typical engagement structured?",
+    question: "What industries does CoreSolutionLabz serve?",
     answer:
-      "Most projects move through discovery, architecture and design, iterative development, testing, launch, and ongoing support. You'll always know what phase you're in, what's next, and why.",
+      "Our portfolio and service areas cover finance and fintech, healthcare, retail and e-commerce, logistics and supply chain, real estate, education, manufacturing, and the public sector.",
   },
   {
-    question: "Do you work with startups or only enterprise clients?",
+    question: "Do you work with startups and established businesses?",
     answer:
-      "Both. We tailor engagement models to the stage of the business — from lean MVP builds for early-stage teams to long-term platform partnerships for enterprise clients.",
+      "Yes. We work with different types of businesses, from startups planning an initial digital product or MVP to established organizations looking for custom software, application development, integrations, or technology improvements.",
   },
   {
-    question: "Can you take over an existing codebase or product?",
+    question: "How does your software development process work?",
     answer:
-      "Yes. We regularly take over legacy systems and in-progress builds, starting with a technical audit so you understand exactly what you're working with before we proceed.",
+      "Our process generally includes discovery and strategy, architecture and design, engineering and development, quality assurance and testing, launch and deployment, and ongoing support. The specific scope and workflow are adapted to each project.",
   },
   {
-    question: "What does support look like after launch?",
+    question: "Can you take over an existing website or software project?",
     answer:
-      "Every engagement includes documented handover, and most clients continue with a monitoring and support retainer so the platform keeps pace with the business after launch.",
+      "Yes. We can assess existing websites, applications, and software projects to understand their architecture, current condition, technical challenges, and improvement requirements before recommending the next steps.",
   },
   {
-    question: "How do you price projects?",
+    question: "Do you develop mobile apps for iOS and Android?",
     answer:
-      "We scope projects based on complexity and provide fixed-quote or milestone-based pricing wherever possible, with retainer options for ongoing work. You'll get a clear estimate before anything begins.",
+      "Yes. Our mobile app development services cover native and cross-platform application development for iOS and Android, depending on the project's requirements, intended users, and technical needs.",
+  },
+  {
+    question: "Can you integrate different business applications and automate workflows?",
+    answer:
+      "Yes. We provide business automation and integration solutions that connect applications, streamline repetitive workflows, and reduce manual processes. The recommended approach depends on your existing tools and operational requirements.",
+  },
+  {
+    question: "What happens after my website or software is launched?",
+    answer:
+      "We provide project documentation and handover. Depending on the agreed engagement, we can also support maintenance, monitoring, troubleshooting, improvements, and further development after launch.",
+  },
+  {
+    question: "How much does a software development project cost?",
+    answer:
+      "Project costs depend on the scope, complexity, required features, technology, integrations, and delivery timeline. We first discuss your requirements and then provide a project scope and estimate before development begins.",
+  },
+  {
+    question: "How can I start a project with CoreSolutionLabz?",
+    answer:
+      "You can contact us through the website contact form, email, phone, or WhatsApp. Tell us about your business, project requirements, and goals so our team can discuss the next steps with you.",
   },
 ];
