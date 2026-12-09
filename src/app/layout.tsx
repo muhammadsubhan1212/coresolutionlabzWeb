@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Manrope, Inter } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Header } from "@/components/layout/Header";
@@ -52,7 +53,14 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} | Build · Innovate · Transform`,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [{ url: "/assets/photos/team-modern-office.jpeg", width: 1376, height: 768, alt: siteConfig.name }],
+    images: [
+      {
+        url: "/assets/photos/team-modern-office.jpeg",
+        width: 1376,
+        height: 768,
+        alt: siteConfig.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -72,7 +80,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-white text-text">
         <a
           href="#main-content"
@@ -80,7 +91,9 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+
         <PageLoader />
+
         <SmoothScrollProvider>
           <Header />
           <main id="main-content" className="flex-1">
@@ -88,7 +101,23 @@ export default function RootLayout({
           </main>
           <Footer />
         </SmoothScrollProvider>
+
         <FloatingWidgets />
+
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-GNX2J2REWC"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-GNX2J2REWC');
+          `}
+        </Script>
       </body>
     </html>
   );
