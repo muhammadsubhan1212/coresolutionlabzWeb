@@ -1,26 +1,47 @@
-import { Cloud, Database, Layout, Server, Smartphone, type LucideIcon } from "lucide-react";
+
+import {
+  Cloud,
+  Database,
+  Layout,
+  Server,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { techStack } from "@/lib/data";
 
-const icons: LucideIcon[] = [Layout, Server, Smartphone, Cloud, Database];
+const icons: LucideIcon[] = [
+  Layout,
+  Server,
+  Smartphone,
+  Cloud,
+  Database,
+];
 
 export function TechStack() {
   return (
-    <section className="section-padding relative overflow-hidden bg-surface">
+    <section
+      aria-label="Technologies and development expertise at CoreSolutionLabz"
+      className="section-padding relative overflow-hidden bg-surface"
+    >
       <Container className="flex flex-col gap-12 lg:gap-16">
         <SectionHeading
           split
-          eyebrow="Technology"
-          title="Capability, not a checklist"
-          highlight="of buzzwords."
-          description="We choose technology for fit and longevity, not trends — pairing mature, well-supported tools with modern frameworks where they earn their place."
+          eyebrow="Our Technology Stack"
+          title="The right technologies"
+          highlight="for reliable digital products."
+          description="We select software development technologies based on project requirements, performance, security, scalability, and long-term maintainability. Our approach combines proven platforms and modern frameworks to build dependable business solutions."
         />
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+        <div
+          className="grid grid-cols-1 gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-5"
+          aria-label="Technology expertise and development capabilities"
+        >
           {techStack.map((group, index) => {
-            const Icon = icons[index];
+            const Icon = icons[index] ?? Layout;
+
             return (
               <Reveal
                 key={group.category}
@@ -28,10 +49,20 @@ export function TechStack() {
                 className="group relative flex flex-col gap-4 bg-white p-7 transition-colors duration-300 hover:bg-surface sm:last:col-span-2 lg:last:col-span-1"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-50 text-secondary transition-all duration-300 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white">
-                  <Icon size={21} strokeWidth={2} />
+                  <Icon
+                    size={21}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                 </span>
-                <h3 className="text-[1.05rem] font-bold text-primary">{group.category}</h3>
-                <p className="text-[14px] leading-relaxed text-muted">{group.description}</p>
+
+                <h3 className="text-[1.05rem] font-bold text-primary">
+                  {group.category}
+                </h3>
+
+                <p className="text-[14px] leading-relaxed text-muted">
+                  {group.description}
+                </p>
               </Reveal>
             );
           })}
