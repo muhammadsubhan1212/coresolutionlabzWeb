@@ -24,7 +24,10 @@ export function Hero() {
       className="relative isolate overflow-hidden bg-ink text-white"
     >
       {/* Backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
         <div className="bg-grid mask-fade absolute inset-0" />
         <div className="absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full bg-secondary/35 blur-[140px]" />
         <div className="absolute -bottom-48 -left-32 h-[520px] w-[520px] rounded-full bg-accent/25 blur-[140px]" />
@@ -32,10 +35,8 @@ export function Hero() {
       </div>
 
       <div className="container-app grid min-h-[100svh] items-center gap-14 pb-16 pt-32 sm:pt-36 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-24 lg:pt-36 xl:gap-20">
-
         {/* Copy */}
         <div className="flex flex-col items-start gap-6 sm:gap-7">
-
           <motion.div
             {...fadeUp(0)}
             className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-[12.5px] font-medium text-white/80 backdrop-blur"
@@ -48,7 +49,6 @@ export function Hero() {
           </motion.div>
 
           <div className="flex flex-col gap-4">
-
             <motion.p
               {...fadeUp(0.04)}
               className="font-heading text-sm font-bold uppercase tracking-[0.18em] text-accent-300"
@@ -127,12 +127,7 @@ export function Hero() {
         </div>
 
         {/* Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.15, ease }}
-          className="relative mx-auto w-full max-w-[580px] lg:max-w-none"
-        >
+        <div className="relative mx-auto w-full max-w-[580px] lg:max-w-none">
           <div
             className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-secondary/40 via-transparent to-accent/30 blur-2xl"
             aria-hidden="true"
@@ -170,6 +165,7 @@ export function Hero() {
                     <p className="truncate text-[13.5px] font-semibold text-white sm:text-[14.5px]">
                       From idea to production
                     </p>
+
                     <p className="truncate text-[12px] text-white/60 sm:text-[12.5px]">
                       Discovery · Design · Build · Launch · Support
                     </p>
@@ -240,7 +236,7 @@ export function Hero() {
               ))}
             </div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Services marquee */}
