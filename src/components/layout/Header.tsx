@@ -62,7 +62,7 @@ export function Header() {
           <Link href={linkHref("#home")} className="flex items-center gap-2.5" aria-label="CoreSolutionLabz home">
             <Image
               src="/assets/logo/icon-full-color.png"
-              alt=""
+              alt="CoreSolutionLabz logo"
               width={40}
               height={40}
               className="h-8 w-8 md:h-9 md:w-9"

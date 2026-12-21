@@ -26,12 +26,17 @@ export function Footer() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.5fr_0.8fr_0.9fr_1.2fr] lg:gap-12">
               <div className="col-span-2 flex flex-col gap-5 lg:col-span-1">
                 <Link href="/" className="flex items-center gap-2.5" aria-label={`${siteConfig.name} home`}>
-                  <Image src="/assets/logo/icon-full-color.png" alt="" width={44} height={44} className="h-10 w-10" />
+                  <Image src="/assets/logo/icon-full-color.png" alt="CoreSolutionLabz logo" width={44} height={44} className="h-10 w-10" />
                   <span className="font-heading text-[21px] font-extrabold tracking-tight text-white">
                     Core<span className="text-secondary-400">Solution</span>Labz
                   </span>
                 </Link>
                 <p className="max-w-sm text-[14.5px] leading-relaxed text-white/60">{siteConfig.description}</p>
+                <p className="max-w-sm text-[13.5px] leading-relaxed text-white/50">
+                  Serving clients in{" "}
+                  <Link href="/uae" className="underline-offset-2 hover:text-white hover:underline">the UAE</Link>,{" "}
+                  <Link href="/saudi-arabia" className="underline-offset-2 hover:text-white hover:underline">Saudi Arabia</Link>, Qatar and Pakistan.
+                </p>
                 <div className="flex items-center gap-2.5">
                   {socialLinks.map(({ icon: Icon, label, href }) => (
                     <a
@@ -66,7 +71,7 @@ export function Footer() {
                 <ul className="flex flex-col gap-3">
                   {services.map((service) => (
                     <li key={service.slug}>
-                      <Link href="/#services" className="text-[14.5px] text-white/75 transition-colors duration-200 hover:text-white">
+                      <Link href={`/services/${service.slug}`} className="text-[14.5px] text-white/75 transition-colors duration-200 hover:text-white">
                         {service.title}
                       </Link>
                     </li>
@@ -130,6 +135,9 @@ export function Footer() {
                 </Link>
                 <Link href="/terms-of-service" className="transition-colors duration-200 hover:text-white">
                   Terms of Service
+                </Link>
+                <Link href="/about" className="transition-colors duration-200 hover:text-white">
+                  About
                 </Link>
               </div>
             </div>

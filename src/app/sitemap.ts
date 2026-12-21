@@ -1,12 +1,30 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/data";
+import { servicePages } from "@/lib/servicePages";
+import { marketPages } from "@/lib/markets";
+
+// Bump this date whenever page content changes, so lastModified stays truthful.
+const CONTENT_UPDATED = new Date("2026-12-21");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
+  const url = (path: string) => `${siteConfig.url}${path}`;
   return [
-    { url: `${siteConfig.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },
-    { url: `${siteConfig.url}/privacy-policy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteConfig.url}/terms-of-service`, lastModified, changeFrequency: "yearly", priority: 0.3 },
+    { url: url("/"), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 1 },
+    { url: url("/services"), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    ...servicePages.map((s) => ({
+      url: url(`/services/${s.slug}`),
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...marketPages.map((m) => ({
+      url: url(`/${m.slug}`),
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: url("/about"), lastModified: CONTENT_UPDATED, changeFrequency: "yearly", priority: 0.6 },
+    { url: url("/privacy-policy"), lastModified: new Date("2026-01-01"), changeFrequency: "yearly", priority: 0.2 },
+    { url: url("/terms-of-service"), lastModified: new Date("2026-01-01"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }

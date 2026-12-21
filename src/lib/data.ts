@@ -3,14 +3,26 @@ export const siteConfig = {
   name: "CoreSolutionLabz",
   tagline: "Build • Innovate • Transform",
   description:
-    "CoreSolutionLabz is a software development company providing website development, custom software, mobile app development, cloud solutions, business automation, and cybersecurity services for businesses.",
+    "CoreSolutionLabz is a Karachi-based software development company that builds custom software, mobile apps, websites and business automation for small and mid-sized businesses in the UAE, Saudi Arabia, Qatar and Pakistan.",
+  shortDescription:
+    "Custom software, web and mobile app development for businesses in the UAE, Saudi Arabia and Pakistan. Senior engineers, clear quotes, free consultation.",
   url: "https://www.coresolutionlabz.online",
   email: "hello@coresolutionlabz.online",
   phone: "+92 312 2264055",
   phoneSecondary: "+92 319 6869553",
   whatsappNumber: "923122264055",
   location:
-    "Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33, Karachi, Pakistan 74700",
+    "CoreSolutionLabz, c/o Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33, Karachi, Pakistan 74700",
+  address: {
+    streetAddress: "c/o Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33",
+    addressLocality: "Karachi",
+    addressRegion: "Sindh",
+    postalCode: "74700",
+    addressCountry: "PK",
+  },
+  markets: ["UAE", "Saudi Arabia", "Qatar", "Pakistan"],
+  marketsSentence: "We work with businesses in the UAE, Saudi Arabia, Qatar and Pakistan.",
+  responsePromise: "We reply within one business day, usually much sooner on WhatsApp.",
   founders: ["Muhammad Subhan", "Saud Ashfaq"],
   foundersTitle: "Founders & CEOs",
 };
@@ -82,7 +94,7 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "website-development",
+    slug: "web-development",
     title: "Website Development",
     shortTitle: "Website",
     description:
@@ -172,13 +184,52 @@ export const services: Service[] = [
       "Software architecture assessment",
     ],
   },
+  {
+    slug: "ecommerce-development",
+    title: "E-commerce Development",
+    shortTitle: "E-commerce",
+    description:
+      "E-commerce website development on Shopify, WooCommerce or a custom Next.js storefront, with local payment gateways, delivery integrations, Arabic and English catalogues, and stores built to load fast on mobile.",
+    image: "/assets/photos/responsive-website-devices.jpeg",
+    points: [
+      "Shopify, WooCommerce and custom Next.js stores",
+      "Payment gateway and delivery integrations",
+      "Product catalogue, inventory and order flows",
+    ],
+  },
+  {
+    slug: "ui-ux-design",
+    title: "UI/UX Design",
+    shortTitle: "UI/UX",
+    description:
+      "UI/UX design for websites, web apps and mobile apps: user research, wireframes, clickable prototypes and design systems, including right-to-left Arabic layouts, handed to developers ready to build.",
+    image: "/assets/photos/professional-digital-interface.jpeg",
+    points: [
+      "Wireframes and clickable prototypes",
+      "Design systems and component libraries",
+      "Arabic (RTL) and English interface design",
+    ],
+  },
+  {
+    slug: "seo-digital-marketing",
+    title: "SEO & Digital Marketing",
+    shortTitle: "SEO",
+    description:
+      "Technical SEO, on-page optimisation, Google Business Profile setup and content planning for small businesses, so the website you invested in actually brings in enquiries from search and AI assistants.",
+    image: "/assets/photos/analyst-data-visualization.jpeg",
+    points: [
+      "Technical SEO audits and fixes",
+      "Search Console, GA4 and conversion tracking",
+      "Content plans and local SEO",
+    ],
+  },
 ];
 
 export const stats = [
   { value: "100+", label: "Projects Delivered" },
   { value: "8+", label: "Industries Served" },
   { value: "12+", label: "Years, Combined Team Experience" },
-  { value: "24/7", label: "Support Availability" },
+  { value: "1 day", label: "Reply Time on New Enquiries" },
 ];
 
 export const whyChooseUs = [
@@ -311,6 +362,7 @@ export const projects: Project[] = [
 export type TechCapability = {
   category: string;
   description: string;
+  tools: string[];
 };
 
 export const techStack: TechCapability[] = [
@@ -318,26 +370,31 @@ export const techStack: TechCapability[] = [
     category: "Frontend Engineering",
     description:
       "Modern frontend frameworks and component-based development approaches for responsive, accessible, and high-performance websites and application interfaces.",
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WordPress", "Shopify"],
   },
   {
     category: "Backend & APIs",
     description:
       "Backend development and API engineering for business applications, data processing, application integrations, and scalable software services.",
+    tools: ["Node.js", "Express", "REST APIs", "Webhooks", "WhatsApp Business API"],
   },
   {
     category: "Mobile Development",
     description:
       "Native and cross-platform mobile application development for iOS and Android, with a focus on usability, performance, and maintainability.",
+    tools: ["Flutter", "React Native", "Android", "iOS"],
   },
   {
     category: "Cloud & Infrastructure",
     description:
       "Cloud infrastructure, application deployment, containerization, and infrastructure automation to support reliable software delivery.",
+    tools: ["Vercel", "AWS", "Docker", "GitHub Actions", "Cloudflare"],
   },
   {
     category: "Data & Storage",
     description:
       "Database and data storage solutions, including relational databases, NoSQL systems, and caching technologies selected around application requirements.",
+    tools: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Redis"],
   },
 ];
 
@@ -426,51 +483,51 @@ export const faqs = [
   {
     question: "What software development services does CoreSolutionLabz offer?",
     answer:
-      "CoreSolutionLabz provides website development, custom software development, mobile app development, cloud solutions, business automation, cybersecurity, and IT consulting. We work with businesses to understand their requirements and develop technology solutions suited to their needs.",
+      "CoreSolutionLabz offers ten services: website development, custom software development, mobile app development, e-commerce development, UI/UX design, business automation, cloud solutions, cybersecurity, SEO and digital marketing, and IT consulting. Most clients start with one project, such as a website or a business management system, and add services as they grow.",
   },
   {
-    question: "What industries does CoreSolutionLabz serve?",
+    question: "Which countries does CoreSolutionLabz work with?",
     answer:
-      "Our portfolio and service areas cover finance and fintech, healthcare, retail and e-commerce, logistics and supply chain, real estate, education, manufacturing, and the public sector.",
-  },
-  {
-    question: "Do you work with startups and established businesses?",
-    answer:
-      "Yes. We work with different types of businesses, from startups planning an initial digital product or MVP to established organizations looking for custom software, application development, integrations, or technology improvements.",
-  },
-  {
-    question: "How does your software development process work?",
-    answer:
-      "Our process generally includes discovery and strategy, architecture and design, engineering and development, quality assurance and testing, launch and deployment, and ongoing support. The specific scope and workflow are adapted to each project.",
-  },
-  {
-    question: "Can you take over an existing website or software project?",
-    answer:
-      "Yes. We can assess existing websites, applications, and software projects to understand their architecture, current condition, technical challenges, and improvement requirements before recommending the next steps.",
-  },
-  {
-    question: "Do you develop mobile apps for iOS and Android?",
-    answer:
-      "Yes. Our mobile app development services cover native and cross-platform application development for iOS and Android, depending on the project's requirements, intended users, and technical needs.",
-  },
-  {
-    question: "Can you integrate different business applications and automate workflows?",
-    answer:
-      "Yes. We provide business automation and integration solutions that connect applications, streamline repetitive workflows, and reduce manual processes. The recommended approach depends on your existing tools and operational requirements.",
-  },
-  {
-    question: "What happens after my website or software is launched?",
-    answer:
-      "We provide project documentation and handover. Depending on the agreed engagement, we can also support maintenance, monitoring, troubleshooting, improvements, and further development after launch.",
+      "We work with businesses in the UAE, Saudi Arabia, Qatar and Pakistan, and with clients in other countries remotely. Our team is in Karachi, which is one hour ahead of the UAE and two hours ahead of Saudi Arabia, so our working day overlaps almost fully with Gulf business hours.",
   },
   {
     question: "How much does a software development project cost?",
     answer:
-      "Project costs depend on the scope, complexity, required features, technology, integrations, and delivery timeline. We first discuss your requirements and then provide a project scope and estimate before development begins.",
+      "Most projects we quote fall into one of four budget bands: under USD 2,000, USD 2,000 to 5,000, USD 5,000 to 15,000, or above USD 15,000. A simple business website sits at the lower end; a mobile app or a custom management system usually sits in the middle or upper bands. We give a fixed, written quote after a free discovery call, and we can quote in AED, SAR or PKR.",
+  },
+  {
+    question: "How long does it take to build a website, app or custom system?",
+    answer:
+      "A business website usually takes 2 to 4 weeks, an online store 3 to 6 weeks, a mobile app MVP 8 to 14 weeks, and a custom management system 6 to 16 weeks, depending on scope. We agree a written timeline with milestones before work starts and share progress every week.",
+  },
+  {
+    question: "Can you build Arabic and right-to-left (RTL) websites and apps?",
+    answer:
+      "Yes. We build bilingual Arabic and English interfaces with proper right-to-left layouts, mirrored navigation, Arabic fonts and correctly formatted numbers and dates. This matters for customers in the UAE, Saudi Arabia and Qatar, where many users prefer Arabic.",
+  },
+  {
+    question: "Do you work with startups and established businesses?",
+    answer:
+      "Yes. We work with startups building a first product or MVP and with established small and mid-sized businesses that need custom software, integrations or a better website. The process is the same: a short discovery call, a written scope and quote, then delivery in milestones.",
+  },
+  {
+    question: "Who owns the source code when the project is finished?",
+    answer:
+      "You do. Once the project is paid for, the source code, design files, domains and hosting accounts belong to your business. We hand over the code repository, credentials and documentation so any developer can continue the work.",
+  },
+  {
+    question: "Can you take over an existing website or software project?",
+    answer:
+      "Yes. We start with a short technical review of the existing code, hosting and data, then tell you plainly what can be kept, what should be fixed first and what it will cost. You get the review in writing before you commit to any further work.",
+  },
+  {
+    question: "What happens after my website or software is launched?",
+    answer:
+      "Every project ends with a documented handover. After launch you can choose a monthly support plan for hosting, updates, backups, monitoring and small changes, or contact us only when you need new features.",
   },
   {
     question: "How can I start a project with CoreSolutionLabz?",
     answer:
-      "You can contact us through the website contact form, email, phone, or WhatsApp. Tell us about your business, project requirements, and goals so our team can discuss the next steps with you.",
+      "Send us a message on WhatsApp, email hello@coresolutionlabz.online or use the contact form. Tell us what your business does and what you need built. We reply within one business day and book a free 30-minute discovery call.",
   },
 ];

@@ -12,6 +12,7 @@ type Payload = {
   company?: unknown;
   service?: unknown;
   budget?: unknown;
+  source?: unknown;
   message?: unknown;
   website?: unknown; // honeypot
 };
@@ -99,6 +100,7 @@ export async function POST(req: Request) {
   const company = clean(body.company, 160);
   const serviceSlug = clean(body.service, 80);
   const budget = clean(body.budget, 60);
+  const source = clean(body.source, 60);
   const message = clean(body.message, 5000);
 
   const errors: Record<string, string> = {};
@@ -130,7 +132,7 @@ export async function POST(req: Request) {
     <p style="margin:0 0 20px;color:#64748b;font-size:14px">Submitted from the website contact form.</p>
     <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2e8f0">
       ${row("Name", name)}${row("Email", email)}${row("Phone", phone)}${row("Company", company)}
-      ${row("Service", service)}${row("Budget", budget)}
+      ${row("Service", service)}${row("Budget", budget)}${row("Heard via", source)}
     </table>
     <div style="margin-top:20px;padding:18px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;color:#0f172a;font-size:14px;line-height:1.6;white-space:pre-wrap">${escapeHtml(message)}</div>
     <a href="mailto:${escapeHtml(email)}" style="display:inline-block;margin-top:22px;background:#2563eb;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600">Reply to ${escapeHtml(name)}</a>
@@ -144,6 +146,7 @@ export async function POST(req: Request) {
     company && `Company: ${company}`,
     service && `Service: ${service}`,
     budget && `Budget: ${budget}`,
+    source && `Heard via: ${source}`,
     "",
     message,
   ]

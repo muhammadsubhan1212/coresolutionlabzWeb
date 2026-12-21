@@ -160,7 +160,7 @@ export function Contact() {
                     className="shrink-0 text-accent-300"
                     aria-hidden="true"
                   />
-                  Support available 24/7
+                  Replies within one business day (Gulf and Pakistan hours)
                 </span>
               </Reveal>
             </div>

@@ -88,7 +88,7 @@ export function WhyChooseUs() {
                     </span>
 
                     <span className="font-heading text-[13px] font-bold text-white/25">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 

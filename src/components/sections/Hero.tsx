@@ -83,6 +83,10 @@ export function Hero() {
             built around your business goals.
           </p>
 
+          <p className="-mt-2 max-w-lg text-[14.5px] font-medium text-accent-300 sm:text-[15.5px]">
+            {siteConfig.marketsSentence}
+          </p>
+
           <motion.div
             {...fadeUp(0.24)}
             className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row"
@@ -152,7 +156,7 @@ export function Hero() {
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl sm:h-14 sm:w-14">
                     <Image
                       src={photos.heroAccentB}
-                      alt=""
+                      alt="Responsive website shown on laptop, tablet and phone"
                       fill
                       sizes="56px"
                       className="object-cover"

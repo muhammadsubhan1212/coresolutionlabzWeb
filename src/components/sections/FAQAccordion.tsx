@@ -30,7 +30,7 @@ export function FAQAccordion({ items }: { items: FAQItem[] }) {
               className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
             >
               <span className="flex items-baseline gap-3">
-                <span className="font-heading text-[12px] font-bold text-secondary/60">0{index + 1}</span>
+                <span className="font-heading text-[12px] font-bold text-secondary/60">{String(index + 1).padStart(2, "0")}</span>
                 <span className="font-heading text-[15.5px] font-bold text-primary sm:text-[16.5px]">{item.question}</span>
               </span>
               <span

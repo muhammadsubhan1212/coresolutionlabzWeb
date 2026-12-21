@@ -63,6 +63,14 @@ export function TechStack() {
                 <p className="text-[14px] leading-relaxed text-muted">
                   {group.description}
                 </p>
+
+                <ul className="mt-auto flex flex-wrap gap-1.5 pt-1" aria-label={`${group.category} technologies`}>
+                  {group.tools.map((tool) => (
+                    <li key={tool} className="rounded-full border border-border bg-surface px-2.5 py-1 text-[12px] font-medium text-primary/80">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             );
           })}

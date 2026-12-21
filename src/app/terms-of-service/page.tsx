@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: `The terms governing your use of the ${siteConfig.name} website and services.`,
+  ...pageMetadata({
+    title: "Terms of Service",
+    description: `The terms governing your use of the ${siteConfig.name} website and services.`,
+    path: "/terms-of-service",
+  }),
+  robots: { index: true, follow: true },
 };
 
 export default function TermsOfServicePage() {

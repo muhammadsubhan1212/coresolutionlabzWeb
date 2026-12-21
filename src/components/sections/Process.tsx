@@ -104,7 +104,7 @@ export function Process() {
                   <div className="relative hidden h-24 w-32 shrink-0 overflow-hidden rounded-xl sm:block">
                     <Image
                       src={item.image}
-                      alt=""
+                      alt={`${item.title} stage of a CoreSolutionLabz software project`}
                       fill
                       sizes="128px"
                       className="object-cover transition-transform duration-700 group-hover:scale-110"

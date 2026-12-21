@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
@@ -7,6 +8,9 @@ import {
   Code2,
   Globe,
   Lightbulb,
+  PenTool,
+  Search,
+  ShoppingCart,
   ShieldCheck,
   Smartphone,
   Workflow,
@@ -20,7 +24,10 @@ import { services } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
-  "website-development": Globe,
+  "web-development": Globe,
+  "ecommerce-development": ShoppingCart,
+  "ui-ux-design": PenTool,
+  "seo-digital-marketing": Search,
   "custom-software-development": Code2,
   "mobile-app-development": Smartphone,
   "cloud-solutions": Cloud,
@@ -34,6 +41,7 @@ const icons: Record<string, LucideIcon> = {
  *   [ 0 0 ][ 1 ][ 2 ]
  *   [ 0 0 ][ 3 ][ 4 ]
  *   [ 5 5 ][ 6 6 ]
+ *   [ 7 ][ 8 ][ 9 9 ]
  */
 const layout = [
   "md:col-span-2 lg:col-span-2 lg:row-span-2",
@@ -43,7 +51,11 @@ const layout = [
   "",
   "lg:col-span-2",
   "lg:col-span-2",
+  "",
+  "",
+  "lg:col-span-2",
 ];
+const wideIndexes = new Set([5, 6, 9]);
 
 export function Services() {
   return (
@@ -69,7 +81,7 @@ export function Services() {
             {services.map((service, index) => {
               const Icon = icons[service.slug] ?? Code2;
               const featured = index === 0;
-              const wide = index >= 5;
+              const wide = wideIndexes.has(index);
 
               return (
                 <div
@@ -83,7 +95,7 @@ export function Services() {
                     <article className="group relative flex h-full min-h-[440px] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white sm:p-9">
                       <Image
                         src={service.image}
-                        alt="Responsive website design and professional web development solutions"
+                        alt={`${service.title} by CoreSolutionLabz`}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover opacity-70 transition-transform duration-[1.2s] ease-out group-hover:scale-105"
@@ -106,7 +118,9 @@ export function Services() {
                         </div>
 
                         <h3 className="text-[1.75rem] font-bold leading-tight text-white sm:text-[2.1rem]">
-                          {service.title}
+                          <Link href={`/services/${service.slug}`} className="after:absolute after:inset-0 hover:underline">
+                            {service.title}
+                          </Link>
                         </h3>
 
                         <p className="max-w-md text-[15px] leading-relaxed text-white/70">
@@ -137,7 +151,7 @@ export function Services() {
                         <div className="relative hidden aspect-square w-[42%] shrink-0 overflow-hidden rounded-2xl lg:block">
                           <Image
                             src={service.image}
-                            alt=""
+                            alt={`${service.title} project work`}
                             fill
                             sizes="20vw"
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -152,12 +166,14 @@ export function Services() {
                           </span>
 
                           <span className="font-heading text-[13px] font-bold text-primary/25">
-                            0{index + 1}
+                            {String(index + 1).padStart(2, "0")}
                           </span>
                         </div>
 
                         <h3 className="text-[1.2rem] font-bold leading-snug text-primary">
-                          {service.title}
+                          <Link href={`/services/${service.slug}`} className="after:absolute after:inset-0 hover:text-secondary">
+                            {service.title}
+                          </Link>
                         </h3>
 
                         <p className="flex-1 text-[14.5px] leading-relaxed text-muted">
@@ -200,6 +216,10 @@ export function Services() {
             </p>
           </div>
 
+          <div className="flex flex-wrap items-center gap-5">
+          <Link href="/services" className="text-[15px] font-semibold text-primary underline-offset-4 hover:underline">
+            See all 10 services
+          </Link>
           <a
             href="#contact"
             className="group inline-flex items-center gap-2 text-[15px] font-semibold text-secondary"
@@ -210,6 +230,7 @@ export function Services() {
               <ArrowUpRight size={17} aria-hidden="true" />
             </span>
           </a>
+          </div>
         </Reveal>
       </Container>
     </section>

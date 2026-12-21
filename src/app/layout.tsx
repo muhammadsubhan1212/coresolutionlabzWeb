@@ -4,9 +4,9 @@ import { Manrope, Inter } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageLoader } from "@/components/layout/PageLoader";
+import { AnalyticsEvents } from "@/components/providers/AnalyticsEvents";
 import { FloatingWidgets } from "@/components/chat/FloatingWidgets";
-import { siteConfig } from "@/lib/data";
+import { services, siteConfig, socialLinks } from "@/lib/data";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -26,35 +26,52 @@ const inter = Inter({
 const seoTitle =
   "Custom Software & Web Development Company | CoreSolutionLabz";
 
-const seoDescription =
-  "CoreSolutionLabz builds custom software, professional websites, mobile applications, and business automation solutions to help businesses streamline operations and grow.";
+const seoDescription = siteConfig.shortDescription;
 
-// Structured Data for Search Engines
+// Structured data: one entity for the company, referenced by every page via @id.
 const structuredData = [
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
-    url: siteConfig.url,
+    alternateName: "Core Solution Labz",
+    url: `${siteConfig.url}/`,
     logo: `${siteConfig.url}/assets/logo/icon-full-color.png`,
+    image: `${siteConfig.url}/assets/photos/team-modern-office.jpeg`,
+    description: siteConfig.description,
+    slogan: siteConfig.tagline,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
-    description: seoDescription,
-    sameAs: [
-      "https://www.facebook.com/profile.php?id=61591839523492",
-      "https://www.linkedin.com/company/core-solutions-labz",
+    telephone: siteConfig.phone.replace(/\s+/g, ""),
+    address: { "@type": "PostalAddress", ...siteConfig.address },
+    areaServed: [
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Saudi Arabia" },
+      { "@type": "Country", name: "Qatar" },
+      { "@type": "Country", name: "Pakistan" },
     ],
+    founder: siteConfig.founders.map((name) => ({ "@type": "Person", name })),
+    knowsAbout: services.map((s) => s.title),
+    knowsLanguage: ["en", "ar", "ur"],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: siteConfig.phone.replace(/\s+/g, ""),
+        email: siteConfig.email,
+        availableLanguage: ["English", "Urdu"],
+        areaServed: ["AE", "SA", "QA", "PK"],
+      },
+    ],
+    sameAs: [socialLinks.linkedin, socialLinks.facebook],
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
-    url: siteConfig.url,
-    publisher: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
+    url: `${siteConfig.url}/`,
+    publisher: { "@id": `${siteConfig.url}/#organization` },
     inLanguage: "en",
   },
 ];
@@ -72,33 +89,9 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   category: "Technology",
 
-  keywords: [
-    "custom software development",
-    "software development company",
-    "web development company",
-    "website design and development",
-    "mobile app development",
-    "business automation",
-    "cloud solutions",
-    "UI UX design",
-    "IT consulting",
-    "cybersecurity services",
-    "digital transformation",
-  ],
-
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-
-  alternates: {
-    canonical: "/",
-  },
-
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
 
   icons: {
     icon: "/assets/logo/icon-full-color.png",
@@ -108,7 +101,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
+    url: "/",
     siteName: siteConfig.name,
     title: seoTitle,
     description: seoDescription,
@@ -160,8 +153,6 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <PageLoader />
-
         <SmoothScrollProvider>
           <Header />
 
@@ -173,12 +164,11 @@ export default function RootLayout({
         </SmoothScrollProvider>
 
         <FloatingWidgets />
+        <AnalyticsEvents />
 
         {/* Organization and Website Structured Data */}
-        <Script
-          id="structured-data"
+        <script
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}

@@ -69,7 +69,7 @@ export function MobileMenu({
             <div className="flex items-center gap-2.5">
               <Image
                 src="/assets/logo/icon-full-color.png"
-                alt=""
+                alt="CoreSolutionLabz logo"
                 width={36}
                 height={36}
                 className="h-8 w-8"
@@ -102,7 +102,7 @@ export function MobileMenu({
               >
                 <span className="flex items-baseline gap-4">
                   <span className="font-heading text-xs font-semibold text-white/35">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="font-heading text-[28px] font-bold tracking-tight">{link.label}</span>
                 </span>

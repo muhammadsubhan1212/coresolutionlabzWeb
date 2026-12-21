@@ -6,10 +6,12 @@ import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Lock } from "lucide-rea
 import { Button } from "@/components/ui/Button";
 import { services, siteConfig } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/components/providers/AnalyticsEvents";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
+const sources = ["Google search", "ChatGPT / AI assistant", "LinkedIn", "Facebook / Instagram", "Referral from someone", "Other"];
 const budgets = ["Under $2,000", "$2,000 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"];
 
 export function ContactForm() {
@@ -45,6 +47,7 @@ export function ContactForm() {
         setStatus("error");
         return;
       }
+      trackEvent("generate_lead", { form: "contact", service: String(data.service ?? ""), source: String(data.source ?? "") });
       form.reset();
       setSelectedService("");
       setStatus("success");
@@ -179,6 +182,17 @@ export function ContactForm() {
                 {budgets.map((b) => (
                   <option key={b} value={b}>
                     {b}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <Field label="How did you hear about us?" htmlFor="source">
+              <select id="source" name="source" defaultValue="" className="input-field cursor-pointer">
+                <option value="">Select one (optional)</option>
+                {sources.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
                   </option>
                 ))}
               </select>

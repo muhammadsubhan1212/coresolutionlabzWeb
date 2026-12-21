@@ -1,12 +1,22 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { getServicePage } from "@/lib/servicePages";
 import { WhatsAppIcon } from "@/components/icons/SocialIcons";
 import { siteConfig } from "@/lib/data";
 
 export function WhatsAppButton({ visible }: { visible: boolean }) {
+  const pathname = usePathname() ?? "/";
+  const service = pathname.startsWith("/services/") ? getServicePage(pathname.split("/")[2] ?? "") : undefined;
+  const byPath: Record<string, string> = {
+    "/uae": "Hi, I'm a business in the UAE and I'd like to discuss a software project.",
+    "/saudi-arabia": "Hi, I'm a business in Saudi Arabia and I'd like to discuss a software project.",
+  };
   const message = encodeURIComponent(
-    "Hi! I found you via the CoreSolutionLabz website and I'd like to know more."
+    service?.whatsappMessage ??
+      byPath[pathname] ??
+      "Hi! I found you via the CoreSolutionLabz website and I'd like to know more."
   );
 
   return (

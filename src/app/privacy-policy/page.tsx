@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${siteConfig.name} collects, uses, and protects your information.`,
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description: `How ${siteConfig.name} collects, uses, and protects your information.`,
+    path: "/privacy-policy",
+  }),
+  robots: { index: true, follow: true },
 };
 
 export default function PrivacyPolicyPage() {
