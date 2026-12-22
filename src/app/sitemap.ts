@@ -4,7 +4,7 @@ import { servicePages } from "@/lib/servicePages";
 import { marketPages } from "@/lib/markets";
 
 // Bump this date whenever page content changes, so lastModified stays truthful.
-const CONTENT_UPDATED = new Date("2026-12-21");
+const CONTENT_UPDATED = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path}`;
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: url("/pricing"), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/about"), lastModified: CONTENT_UPDATED, changeFrequency: "yearly", priority: 0.6 },
     { url: url("/privacy-policy"), lastModified: new Date("2026-01-01"), changeFrequency: "yearly", priority: 0.2 },
     { url: url("/terms-of-service"), lastModified: new Date("2026-01-01"), changeFrequency: "yearly", priority: 0.2 },

@@ -136,6 +136,9 @@ export function Footer() {
                 <Link href="/terms-of-service" className="transition-colors duration-200 hover:text-white">
                   Terms of Service
                 </Link>
+                <Link href="/pricing" className="transition-colors duration-200 hover:text-white">
+                  Pricing
+                </Link>
                 <Link href="/about" className="transition-colors duration-200 hover:text-white">
                   About
                 </Link>
