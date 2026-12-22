@@ -89,6 +89,10 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   category: "Technology",
 
+  verification: {
+    google: "E-72zyCjSPW4MxFKzBlDaLuL79GyZINLqYsoh1SwzO0",
+  },
+
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
