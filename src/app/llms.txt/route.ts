@@ -22,7 +22,7 @@ export function GET() {
     "",
     "## Company",
     `- [About ${siteConfig.name}](${u("/about")})`,
-    `- [Pricing & budget guide](${u("/pricing")}): budget bands from under USD 2,000 to above USD 15,000, with per-service pricing and timelines`,
+    `- [Pricing & budget guide](${u("/pricing")}): starting ranges from under USD 500 to custom quotes above USD 4,000, with per-service pricing and timelines (not fixed, open to discussion)`,
     `- [All services](${u("/services")})`,
     "",
     "## Frequently asked questions",

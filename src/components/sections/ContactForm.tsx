@@ -12,7 +12,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
 const sources = ["Google search", "ChatGPT / AI assistant", "LinkedIn", "Facebook / Instagram", "Referral from someone", "Other"];
-const budgets = ["Under $2,000", "$2,000 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"];
+const budgets = ["Under $500", "$500 – $1,500", "$1,500 – $4,000", "$4,000+", "Not sure yet"];
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");

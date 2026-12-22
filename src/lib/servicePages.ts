@@ -73,7 +73,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does custom software cost?",
         answer:
-          "Most custom systems we quote fall between USD 5,000 and 15,000, and smaller tools can start below that. The price depends on the number of screens, user roles and integrations. You get a fixed written quote after a free discovery call.",
+          "Most custom systems start from about USD 1,500, and smaller tools can cost less. The price depends on the number of screens, user roles and integrations, and larger systems get a custom quote. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
       },
       {
         question: "Can you move our data from spreadsheets into the new system?",
@@ -138,7 +138,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does a business website cost?",
         answer:
-          "A business website with 5 to 8 pages usually falls in our lower budget bands, under USD 2,000 or between USD 2,000 and 5,000, depending on design, number of pages and integrations. A bilingual Arabic and English site costs more because every page is built twice.",
+          "A business website with 5 to 8 pages usually costs USD 300 to 1,200, depending on design, number of pages and integrations. A bilingual Arabic and English site costs a bit more because every page is built twice. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
       },
       {
         question: "Next.js or WordPress: which should I choose?",
@@ -208,7 +208,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does a mobile app cost in the UAE or Saudi Arabia?",
         answer:
-          "An MVP app with an admin panel usually falls in our USD 5,000 to 15,000 band when built by our team in Pakistan, which is well below typical Dubai or Riyadh agency rates. Simple apps can cost less; apps with payments, maps and several user types cost more.",
+          "An MVP app with an admin panel usually costs USD 1,500 to 4,000 when built by our team in Pakistan, well below typical Dubai or Riyadh agency rates. Simple apps can cost less; apps with payments, maps and several user types get a custom quote. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
       },
       {
         question: "Flutter or React Native: which is better for a business app?",

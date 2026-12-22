@@ -493,7 +493,7 @@ export const faqs = [
   {
     question: "How much does a software development project cost?",
     answer:
-      "Most projects we quote fall into one of four budget bands: under USD 2,000, USD 2,000 to 5,000, USD 5,000 to 15,000, or above USD 15,000. A simple business website sits at the lower end; a mobile app or a custom management system usually sits in the middle or upper bands. We give a fixed, written quote after a free discovery call, and we can quote in AED, SAR or PKR.",
+      "Most projects we quote fall into one of four budget bands: under USD 500, USD 500 to 1,500, USD 1,500 to 4,000, or above USD 4,000 for larger custom work. A simple business website sits at the lower end; a mobile app or a custom management system usually sits in the middle or upper bands. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion. We confirm the price in writing after a free discovery call, and we can quote in AED, SAR or PKR.",
   },
   {
     question: "How long does it take to build a website, app or custom system?",

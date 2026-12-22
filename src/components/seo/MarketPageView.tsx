@@ -41,8 +41,8 @@ export function MarketPageView({ page }: { page: MarketPage }) {
             How much does a software project cost in {page.country}?
           </h2>
           <p className="text-[15.5px] leading-relaxed text-muted">
-            These are the budget bands we quote in, converted to {page.currency} at the fixed USD peg. Your exact price
-            comes in a written quote after a free discovery call.
+            These are starting ranges, converted to {page.currency} at the fixed USD peg. They are not fixed prices: larger
+            or more complex work is quoted separately, and every price is open to discussion on a free call.
           </p>
           <div className="overflow-x-auto rounded-[1.25rem] border border-border">
             <table className="w-full min-w-[560px] text-left text-[14.5px]">

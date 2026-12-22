@@ -23,13 +23,13 @@ export const marketPages: MarketPage[] = [
       "Custom software, websites and mobile apps for businesses in Dubai, Abu Dhabi and across the UAE. AED budgets, VAT-ready invoicing, Arabic RTL builds.",
     h1: "Software, Website and App Development for UAE Businesses",
     intro:
-      "CoreSolutionLabz builds custom software, websites, online stores and mobile apps for small and mid-sized businesses in Dubai, Abu Dhabi, Sharjah and the rest of the UAE. Our engineers work from Karachi, one hour ahead of UAE time, so you get a team on your working hours at a fraction of typical Dubai agency rates, with a fixed quote in AED before any work starts.",
+      "CoreSolutionLabz builds custom software, websites, online stores and mobile apps for small and mid-sized businesses in Dubai, Abu Dhabi, Sharjah and the rest of the UAE. Our engineers work from Karachi, one hour ahead of UAE time, so you get a team on your working hours at a fraction of typical Dubai agency rates, with a written quote in AED before any work starts.",
     currency: "AED",
     budgetBands: [
-      { band: "Under USD 2,000", local: "Under about AED 7,300", typical: "Landing page, small business website" },
-      { band: "USD 2,000 to 5,000", local: "About AED 7,300 to 18,400", typical: "Business website, Shopify store, single automation" },
-      { band: "USD 5,000 to 15,000", local: "About AED 18,400 to 55,000", typical: "Mobile app MVP, custom management system" },
-      { band: "Above USD 15,000", local: "Above about AED 55,000", typical: "Multi-user platforms, apps with payments and integrations" },
+      { band: "Under USD 500", local: "Under about AED 1,850", typical: "Landing page, small business website" },
+      { band: "USD 500 to 1,500", local: "About AED 1,850 to 5,500", typical: "Business website, Shopify store, single automation" },
+      { band: "USD 1,500 to 4,000", local: "About AED 5,500 to 14,700", typical: "Mobile app MVP, custom management system" },
+      { band: "Above USD 4,000 (custom quote)", local: "Above about AED 14,700", typical: "Multi-user platforms, apps with payments and integrations" },
     ],
     sections: [
       {
@@ -64,7 +64,7 @@ export const marketPages: MarketPage[] = [
       {
         question: "How much does a mobile app cost in the UAE?",
         answer:
-          "A mobile app MVP with an admin panel usually falls in our USD 5,000 to 15,000 band, about AED 18,400 to 55,000, built by our team in Pakistan. Simpler apps can cost less, and apps with payments, live tracking or several user types cost more. You get a fixed quote after a free discovery call.",
+          "A mobile app MVP with an admin panel usually costs USD 1,500 to 4,000, about AED 5,500 to 14,700, built by our team in Pakistan. Simpler apps can cost less, and apps with payments, live tracking or several user types get a custom quote. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
       },
       {
         question: "Is it cheaper to hire developers in Pakistan than in Dubai?",
@@ -93,13 +93,13 @@ export const marketPages: MarketPage[] = [
       "Custom software, POS, websites and mobile apps for businesses in Riyadh, Jeddah and across Saudi Arabia. SAR budgets, ZATCA-ready invoicing, Arabic-first.",
     h1: "Software, Website and App Development for Saudi Businesses",
     intro:
-      "CoreSolutionLabz builds custom software, POS and billing systems, websites and mobile apps for small and mid-sized businesses in Riyadh, Jeddah, Dammam and across Saudi Arabia. We design Arabic-first interfaces, plan for ZATCA e-invoicing in any billing software, and give you a fixed quote in SAR before work starts.",
+      "CoreSolutionLabz builds custom software, POS and billing systems, websites and mobile apps for small and mid-sized businesses in Riyadh, Jeddah, Dammam and across Saudi Arabia. We design Arabic-first interfaces, plan for ZATCA e-invoicing in any billing software, and give you a written quote in SAR before work starts.",
     currency: "SAR",
     budgetBands: [
-      { band: "Under USD 2,000", local: "Under SAR 7,500", typical: "Landing page, small business website" },
-      { band: "USD 2,000 to 5,000", local: "SAR 7,500 to 18,750", typical: "Business website, online store, single automation" },
-      { band: "USD 5,000 to 15,000", local: "SAR 18,750 to 56,250", typical: "Mobile app MVP, POS or management system" },
-      { band: "Above USD 15,000", local: "Above SAR 56,250", typical: "Multi-user platforms, apps with payments and integrations" },
+      { band: "Under USD 500", local: "Under SAR 1,875", typical: "Landing page, small business website" },
+      { band: "USD 500 to 1,500", local: "SAR 1,875 to 5,625", typical: "Business website, online store, single automation" },
+      { band: "USD 1,500 to 4,000", local: "SAR 5,625 to 15,000", typical: "Mobile app MVP, POS or management system" },
+      { band: "Above USD 4,000 (custom quote)", local: "Above SAR 15,000", typical: "Multi-user platforms, apps with payments and integrations" },
     ],
     sections: [
       {
@@ -137,7 +137,7 @@ export const marketPages: MarketPage[] = [
       {
         question: "How much does a business website cost in Saudi Arabia?",
         answer:
-          "A business website usually falls in our under USD 2,000 or USD 2,000 to 5,000 bands, under SAR 7,500 or SAR 7,500 to 18,750, depending on pages and design. A bilingual Arabic and English site costs more because every page is built in both languages.",
+          "A business website usually costs USD 300 to 1,200, about SAR 1,125 to 4,500, depending on pages and design. A bilingual Arabic and English site costs more because every page is built in both languages.",
       },
       {
         question: "Can you build a POS system for a retail or tailoring shop in Saudi Arabia?",
