@@ -139,6 +139,9 @@ export function Footer() {
                 <Link href="/pricing" className="transition-colors duration-200 hover:text-white">
                   Pricing
                 </Link>
+                <Link href="/blog" className="transition-colors duration-200 hover:text-white">
+                  Blog
+                </Link>
                 <Link href="/about" className="transition-colors duration-200 hover:text-white">
                   About
                 </Link>
