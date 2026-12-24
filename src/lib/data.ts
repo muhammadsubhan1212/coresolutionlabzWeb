@@ -41,48 +41,6 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const photos = {
-  hero: "/assets/photos/team-modern-office.jpeg",
-  heroAccentA: "/assets/photos/technology-service-ecosystem.jpeg",
-  heroAccentB: "/assets/photos/responsive-website-devices.jpeg",
-  about: "/assets/photos/professionals-collaborating-office.jpeg",
-  aboutAccent: "/assets/photos/team-planning-project.jpeg",
-  whyChooseUs: "/assets/photos/professionals-collaborating-meeting.jpeg",
-  contact: "/assets/photos/professionals-reviewing-project.jpeg",
-  studio: [
-    {
-      src: "/assets/photos/analyst-presenting-bi.jpeg",
-      alt: "Analyst presenting business intelligence dashboards",
-      className: "md:col-span-2 md:row-span-2",
-    },
-    {
-      src: "/assets/photos/developer-writing-software.jpeg",
-      alt: "Developer writing software at a dual-monitor workstation",
-      className: "",
-    },
-    {
-      src: "/assets/photos/analyst-data-visualization.jpeg",
-      alt: "Analyst reviewing data visualizations",
-      className: "",
-    },
-    {
-      src: "/assets/photos/professionals-reviewing-software.jpeg",
-      alt: "Professionals reviewing custom software",
-      className: "md:col-span-2",
-    },
-    {
-      src: "/assets/photos/analyst-laptop-data.jpeg",
-      alt: "Analyst working with laptop data dashboards",
-      className: "",
-    },
-    {
-      src: "/assets/photos/professional-digital-interface.jpeg",
-      alt: "Professional reviewing a digital interface",
-      className: "",
-    },
-  ],
-} as const;
-
 export type Service = {
   slug: string;
   title: string;
@@ -301,61 +259,86 @@ export const processSteps = [
 ];
 
 export type Project = {
-  title: string;
-  category: string;
+  name: string;
+  slug: string;
+  type: string;
+  stack: string;
   description: string;
-  image: string;
-  tags: string[];
+  url: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "Enterprise Web Platform",
-    category: "Website Development",
-    description:
-      "A high-performance corporate web platform rebuilt to improve website speed, user experience, content clarity, and search visibility across the client's target markets.",
-    image: "/assets/photos/developer-responsive-web.jpeg",
-    tags: ["Modern Web Stack", "Headless CMS", "SEO"],
+    name: "Munchies Bubble Tea",
+    slug: "munchies",
+    type: "Food & beverage",
+    stack: "React",
+    description: "Playful, colourful cafe website with menu, location and brand storytelling for a bubble tea shop.",
+    url: "https://bubble-tea-by-ismail.netlify.app",
   },
   {
-    title: "Operations Management Suite",
-    category: "Custom Software",
-    description:
-      "A custom operations management platform that replaced disconnected spreadsheets with a centralized system for managing operational information and business reporting.",
-    image: "/assets/photos/professional-business-software.jpeg",
-    tags: ["Custom Platform", "Dashboards", "Integrations"],
+    name: "Direct Financial Markets",
+    slug: "direct-financial-markets",
+    type: "Fintech",
+    stack: "Next.js",
+    description: "Institutional liquidity and risk solutions website with a dark interface and 3D visuals.",
+    url: "https://directfinancialmarket.vercel.app",
   },
   {
-    title: "Consumer Banking App",
-    category: "Mobile App Development",
-    description:
-      "A cross-platform banking application developed with biometric security features, offline resilience, and a focus on consistent performance and user experience.",
-    image: "/assets/photos/developer-mobile-testing.jpeg",
-    tags: ["Cross-Platform Mobile", "Fintech", "Security"],
+    name: "Vwrap",
+    slug: "vwrap",
+    type: "Advertising",
+    stack: "React",
+    description: "Website for an outdoor and 360 advertising agency, with services, clients and projects.",
+    url: "https://vwrap.pk",
   },
   {
-    title: "Cloud Infrastructure Migration",
-    category: "Cloud Solutions",
-    description:
-      "An infrastructure migration project that moved on-premise systems to a scalable cloud architecture, with an emphasis on availability, resource optimization, and operational reliability.",
-    image: "/assets/photos/professional-digital-interface.jpeg",
-    tags: ["Cloud Architecture", "DevOps", "Cost Optimization"],
+    name: "Farminity",
+    slug: "farminity",
+    type: "Hospitality",
+    stack: "React",
+    description: "Farm-stay and retreat website with a booking form right on the opening screen.",
+    url: "https://farminity-web.vercel.app",
   },
   {
-    title: "Warehouse Automation Pipeline",
-    category: "Business Automation",
-    description:
-      "An automated warehouse fulfillment workflow designed to reduce manual order processing, streamline logistics operations, and minimize fulfillment errors.",
-    image: "/assets/photos/professionals-reviewing-automation.jpeg",
-    tags: ["Workflow Automation", "RPA", "Logistics"],
+    name: "SEO Wire",
+    slug: "seo-wire",
+    type: "Marketing agency",
+    stack: "WordPress",
+    description: "Marketing site for a link-building agency, with pricing, process and proposal requests.",
+    url: "https://seowire.co",
   },
   {
-    title: "Zero-Trust Security Overhaul",
-    category: "Cybersecurity",
-    description:
-      "A security architecture improvement project covering identity and access management, encrypted data pipelines, and security controls for a regulated services provider.",
-    image: "/assets/photos/professional-database-review.jpeg",
-    tags: ["Zero Trust", "Compliance", "Monitoring"],
+    name: "United Markets",
+    slug: "united-markets",
+    type: "Fintech",
+    stack: "React",
+    description: "Trading platform website with markets, platforms, education and account sign-up journeys.",
+    url: "https://united-markets-ui.vercel.app",
+  },
+  {
+    name: "QFinishes",
+    slug: "qfinishes",
+    type: "Home renovation",
+    stack: "WordPress",
+    description: "Brisbane renovation and carpentry site built to generate quote requests, with services, decks and a gallery.",
+    url: "https://qfinishes.com.au",
+  },
+  {
+    name: "Alpha Vision Technology",
+    slug: "alpha-vision",
+    type: "Technology",
+    stack: "React",
+    description: "Corporate website presenting services, products and appointment booking.",
+    url: "https://alphavtechnology.com",
+  },
+  {
+    name: "John Lubinski",
+    slug: "john-lubinski",
+    type: "Commercial real estate",
+    stack: "React",
+    description: "Personal brand website for a commercial agent and business advisor, built to book discovery calls.",
+    url: "https://john-lubinski.netlify.app",
   },
 ];
 

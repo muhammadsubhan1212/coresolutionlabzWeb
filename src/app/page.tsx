@@ -4,7 +4,6 @@ import { About } from "@/components/sections/About";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { Process } from "@/components/sections/Process";
 import { Projects } from "@/components/sections/Projects";
-import { Studio } from "@/components/sections/Studio";
 import { TechStack } from "@/components/sections/TechStack";
 import { Industries } from "@/components/sections/Industries";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -25,14 +24,13 @@ export default function Home() {
       <JsonLd data={faqSchema(faqs)} />
       <Hero />
       <Services />
-      <About />
       <WhyChooseUs />
-      <Process />
       <Projects />
-      <Studio />
-      <TechStack />
-      <Industries />
       <Testimonials />
+      <About />
+      <TechStack />
+      <Process />
+      <Industries />
       <FAQ />
       <Contact />
     </>

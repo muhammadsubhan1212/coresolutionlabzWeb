@@ -58,7 +58,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="relative rounded-[1.75rem] bg-white p-6 text-text shadow-[0_40px_100px_-30px_rgba(0,0,0,0.6)] sm:p-9">
+    <div className="relative rounded-2xl bg-white p-6 text-text sm:p-10">
       <AnimatePresence mode="wait" initial={false}>
         {status === "success" ? (
           <motion.div
@@ -72,7 +72,7 @@ export function ContactForm() {
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-accent-50 text-accent">
               <CheckCircle2 size={40} strokeWidth={1.75} />
             </span>
-            <h3 className="text-2xl font-bold text-primary">Message sent!</h3>
+            <h3 className="text-2xl font-bold text-primary">Message sent</h3>
             <p className="max-w-sm text-[15px] leading-relaxed text-muted">
               Thanks for reaching out. We&apos;ve emailed you a confirmation, and a senior member of
               our team will get back to you within one business day.
@@ -115,9 +115,9 @@ export function ContactForm() {
                         aria-pressed={active}
                         onClick={() => setSelectedService(active ? "" : opt.value)}
                         className={cn(
-                          "rounded-full border px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
+                          "rounded-lg border px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
                           active
-                            ? "border-secondary bg-secondary text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.6)]"
+                            ? "border-secondary bg-secondary text-white"
                             : "border-border bg-white text-primary/75 hover:border-primary/25 hover:text-primary"
                         )}
                       >
@@ -188,7 +188,7 @@ export function ContactForm() {
             </Field>
 
             <Field label="How did you hear about us?" htmlFor="source">
-              <select id="source" name="source" defaultValue="" className="input-field cursor-pointer">
+              <select id="source" name="source" defaultValue="" className="input-field cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222%22 viewBox=%220 0 24 24%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat pr-10">
                 <option value="">Select one (optional)</option>
                 {sources.map((s) => (
                   <option key={s} value={s}>

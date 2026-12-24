@@ -10,50 +10,41 @@ export function FAQAccordion({ items }: { items: FAQItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="border-t border-border">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (
-          <div
-            key={item.question}
-            className={cn(
-              "overflow-hidden rounded-[1.25rem] border transition-all duration-300",
-              isOpen ? "border-secondary/20 bg-surface shadow-soft" : "border-border bg-white hover:border-primary/15"
-            )}
-          >
-            <button
-              type="button"
-              id={`faq-trigger-${index}`}
-              onClick={() => setOpenIndex(isOpen ? null : index)}
-              aria-expanded={isOpen}
-              aria-controls={`faq-panel-${index}`}
-              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
-            >
-              <span className="flex items-baseline gap-3">
-                <span className="font-heading text-[12px] font-bold text-secondary/60">{String(index + 1).padStart(2, "0")}</span>
-                <span className="font-heading text-[15.5px] font-bold text-primary sm:text-[16.5px]">{item.question}</span>
-              </span>
-              <span
-                className={cn(
-                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300",
-                  isOpen ? "rotate-45 bg-secondary text-white" : "bg-surface text-primary"
-                )}
+          <div key={item.question} className="border-b border-border">
+            <h3>
+              <button
+                type="button"
+                id={`faq-trigger-${index}`}
+                onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+                aria-controls={`faq-panel-${index}`}
+                className="flex w-full items-start justify-between gap-6 py-6 text-left text-[1.15rem] font-semibold leading-snug transition-colors duration-200 hover:text-secondary lg:text-[1.3rem]"
               >
-                <Plus size={17} />
-              </span>
-            </button>
+                {item.question}
+                <Plus
+                  size={24}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className={cn("shrink-0 transition-transform duration-300", isOpen && "rotate-45")}
+                />
+              </button>
+            </h3>
             <div
               id={`faq-panel-${index}`}
               role="region"
               aria-labelledby={`faq-trigger-${index}`}
               className={cn(
-                "grid transition-all duration-300 ease-out",
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                "grid transition-[grid-template-rows] duration-300 ease-out",
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               )}
             >
-              <p className="min-h-0 overflow-hidden px-5 pb-6 pl-[3.1rem] text-[15px] leading-relaxed text-muted sm:px-6 sm:pl-[3.4rem]">
-                {item.answer}
-              </p>
+              <div className="min-h-0 overflow-hidden">
+                <p className="max-w-[68ch] pb-7 text-[16.5px] leading-relaxed text-muted">{item.answer}</p>
+              </div>
             </div>
           </div>
         );

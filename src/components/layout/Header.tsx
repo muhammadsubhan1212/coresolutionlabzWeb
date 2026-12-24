@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
@@ -20,7 +20,7 @@ export function Header() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 8);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -44,41 +44,32 @@ export function Header() {
     return () => observer.disconnect();
   }, [isHome]);
 
-  const solid = scrolled || !isHome;
   const linkHref = (href: string) => (isHome ? href : `/${href}`);
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
-        <div
-          id="site-header-bar"
-          className={cn(
-            "mx-auto flex h-16 max-w-[1240px] items-center justify-between rounded-full pl-4 pr-2 transition-all duration-500 ease-out sm:pl-5 md:h-[68px]",
-            solid
-              ? "border border-border/80 bg-white/85 shadow-[0_10px_40px_-18px_rgba(11,21,48,0.25)] backdrop-blur-xl"
-              : "border border-white/10 bg-white/[0.04] backdrop-blur-md"
-          )}
-        >
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b bg-white transition-colors duration-300",
+          scrolled ? "border-border" : "border-transparent"
+        )}
+      >
+        <div id="site-header-bar" className="container-app flex h-[72px] items-center justify-between gap-6">
           <Link href={linkHref("#home")} className="flex items-center gap-2.5" aria-label="CoreSolutionLabz home">
             <Image
               src="/assets/logo/icon-full-color.png"
               alt="CoreSolutionLabz logo"
               width={40}
               height={40}
-              className="h-8 w-8 md:h-9 md:w-9"
+              className="h-9 w-9"
               priority
             />
-            <span
-              className={cn(
-                "font-heading text-[17px] font-extrabold leading-none tracking-tight transition-colors duration-300 md:text-[19px]",
-                solid ? "text-primary" : "text-white"
-              )}
-            >
-              Core<span className={solid ? "text-secondary" : "text-secondary-400"}>Solution</span>Labz
+            <span className="font-heading text-[19px] font-semibold leading-none tracking-tight text-primary">
+              CoreSolution<span className="text-secondary">Labz</span>
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => {
               const isActive = isHome && active === link.href;
               return (
@@ -87,14 +78,8 @@ export function Header() {
                   href={linkHref(link.href)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors duration-200",
-                    solid
-                      ? isActive
-                        ? "bg-primary/[0.06] text-primary"
-                        : "text-primary/70 hover:text-primary"
-                      : isActive
-                        ? "bg-white/10 text-white"
-                        : "text-white/70 hover:text-white"
+                    "py-2 text-[15px] font-medium underline-offset-8 transition-colors duration-200 hover:text-secondary",
+                    isActive ? "text-secondary" : "text-primary"
                   )}
                 >
                   {link.label}
@@ -104,9 +89,8 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <Button href={linkHref("#contact")} size="sm" className="h-11 px-5">
+            <Button href={linkHref("#contact")} size="sm">
               Start a project
-              <ArrowUpRight size={16} strokeWidth={2.25} className="transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
             </Button>
           </div>
 
@@ -116,12 +100,9 @@ export function Header() {
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
-            className={cn(
-              "flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200 lg:hidden",
-              solid ? "bg-primary text-white" : "bg-white text-primary"
-            )}
+            className="-mr-3 flex h-12 w-12 items-center justify-center text-primary lg:hidden"
           >
-            <Menu size={20} strokeWidth={2} />
+            <Menu size={24} strokeWidth={2} />
           </button>
         </div>
       </header>

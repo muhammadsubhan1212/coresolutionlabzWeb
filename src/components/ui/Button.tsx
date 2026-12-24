@@ -22,17 +22,17 @@ type ButtonAsButton = ButtonBaseProps &
   };
 
 const baseStyles =
-  "group/btn relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold tracking-tight transition-all duration-300 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100";
+  "group/btn relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-semibold transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100";
 
 const variantStyles: Record<NonNullable<ButtonBaseProps["variant"]>, string> = {
   primary:
-    "bg-secondary text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.65)] hover:bg-[#1d4ed8] hover:shadow-[0_16px_36px_-12px_rgba(37,99,235,0.75)] hover:-translate-y-0.5",
+    "bg-secondary text-white hover:bg-secondary-600",
   secondary:
-    "bg-white text-primary border border-border hover:border-primary/25 hover:shadow-soft hover:-translate-y-0.5",
+    "bg-white text-primary border border-primary/20 hover:border-primary/60",
   ghost: "text-primary hover:text-secondary",
-  light: "bg-white text-primary hover:bg-secondary-50 hover:-translate-y-0.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]",
+  light: "bg-white text-primary hover:bg-secondary-100",
   "outline-light":
-    "border border-white/20 bg-white/5 text-white backdrop-blur-sm hover:border-white/40 hover:bg-white/10 hover:-translate-y-0.5",
+    "border border-white/35 text-white hover:border-white hover:bg-white/10",
 };
 
 const sizeStyles: Record<NonNullable<ButtonBaseProps["size"]>, string> = {

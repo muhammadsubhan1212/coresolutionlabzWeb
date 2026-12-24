@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Manrope, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,18 +9,13 @@ import { FloatingWidgets } from "@/components/chat/FloatingWidgets";
 import { services, siteConfig, socialLinks } from "@/lib/data";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Self-hosted on purpose: next/font/google downloads at build time, and a failed download fails the deploy.
+const monaSans = localFont({
+  src: "../fonts/MonaSans-latin.woff2",
+  variable: "--font-mona",
+  weight: "200 900",
   display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 const seoTitle =
@@ -147,7 +142,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+      className={`${monaSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white text-text">
         <a

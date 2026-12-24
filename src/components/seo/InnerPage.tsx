@@ -50,8 +50,8 @@ export function PageHero({
     <section className="bg-surface pb-14 pt-32 sm:pt-36 lg:pb-20 lg:pt-44">
       <Container className="flex max-w-4xl flex-col gap-6">
         <Breadcrumbs items={crumbs} />
-        <p className="font-heading text-[13px] font-bold uppercase tracking-[0.16em] text-secondary">{eyebrow}</p>
-        <h1 className="text-balance text-[2.2rem] font-extrabold leading-[1.08] tracking-tight text-primary sm:text-5xl">
+        <p className="text-[15px] font-medium text-secondary">{eyebrow}</p>
+        <h1 className="text-balance text-[2.3rem] font-semibold leading-[1.06] text-primary sm:text-[3.4rem]">
           {title}
         </h1>
         <p className="max-w-3xl text-[16.5px] leading-relaxed text-primary/80 sm:text-[18px]">{intro}</p>
