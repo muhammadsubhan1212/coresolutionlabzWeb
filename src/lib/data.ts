@@ -264,8 +264,50 @@ export type Project = {
   type: string;
   stack: string;
   description: string;
-  url: string;
+  url?: string;
 };
+
+export const khayati: Project = {
+  name: "KHAYATI",
+  slug: "khayati",
+  type: "Tailoring marketplace",
+  stack: "Flutter and Next.js",
+  description:
+    "A bilingual Arabic and English marketplace where customers order ready-made or custom clothing from tailors and shops, pay, chat and track progress in one app.",
+};
+
+export const workplexa: Project = {
+  name: "Workplexa",
+  slug: "workplexa",
+  type: "Timesheet and budget software",
+  stack: "Next.js and ASP.NET Core",
+  description:
+    "Timesheets and project budgets for engineering and other project-based firms. Every hour is booked against a budget, approved at two levels and reported as money.",
+};
+
+export const concepts: Project[] = [
+  {
+    name: "Vail Architects",
+    slug: "concept-vail",
+    type: "Architecture",
+    stack: "HTML and CSS",
+    description: "Homepage concept for a mountain architecture practice.",
+  },
+  {
+    name: "ChatterBox Therapy",
+    slug: "concept-chatterbox",
+    type: "Healthcare",
+    stack: "HTML and CSS",
+    description: "Homepage concept for a speech and language therapy clinic.",
+  },
+  {
+    name: "Petite Aura",
+    slug: "concept-aura",
+    type: "Fashion",
+    stack: "HTML and CSS",
+    description: "Online store concept for a womenswear label.",
+  },
+];
 
 export const projects: Project[] = [
   {

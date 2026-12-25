@@ -44,28 +44,29 @@ export function Header() {
     return () => observer.disconnect();
   }, [isHome]);
 
+  const onDark = isHome && !scrolled;
   const linkHref = (href: string) => (isHome ? href : `/${href}`);
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b bg-white transition-colors duration-300",
-          scrolled ? "border-border" : "border-transparent"
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+          onDark ? "border-transparent bg-primary" : scrolled ? "border-border bg-white" : "border-transparent bg-white"
         )}
       >
         <div id="site-header-bar" className="container-app flex h-[72px] items-center justify-between gap-6">
           <Link href={linkHref("#home")} className="flex items-center gap-2.5" aria-label="CoreSolutionLabz home">
             <Image
-              src="/assets/logo/icon-full-color.png"
+              src={onDark ? "/assets/logo/icon-white.png" : "/assets/logo/icon-full-color.png"}
               alt="CoreSolutionLabz logo"
               width={40}
               height={40}
               className="h-9 w-9"
               priority
             />
-            <span className="font-heading text-[19px] font-semibold leading-none tracking-tight text-primary">
-              CoreSolution<span className="text-secondary">Labz</span>
+            <span className={cn("font-heading text-[19px] font-semibold leading-none tracking-tight", onDark ? "text-white" : "text-primary")}>
+              CoreSolution<span className={onDark ? "text-secondary-400" : "text-secondary"}>Labz</span>
             </span>
           </Link>
 
@@ -78,8 +79,10 @@ export function Header() {
                   href={linkHref(link.href)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "py-2 text-[15px] font-medium underline-offset-8 transition-colors duration-200 hover:text-secondary",
-                    isActive ? "text-secondary" : "text-primary"
+                    "py-2 text-[15px] font-medium transition-colors duration-200",
+                    onDark
+                      ? isActive ? "text-secondary-400" : "text-white hover:text-secondary-400"
+                      : isActive ? "text-secondary" : "text-primary hover:text-secondary"
                   )}
                 >
                   {link.label}
@@ -100,7 +103,7 @@ export function Header() {
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
-            className="-mr-3 flex h-12 w-12 items-center justify-center text-primary lg:hidden"
+            className={cn("-mr-3 flex h-12 w-12 items-center justify-center lg:hidden", onDark ? "text-white" : "text-primary")}
           >
             <Menu size={24} strokeWidth={2} />
           </button>
