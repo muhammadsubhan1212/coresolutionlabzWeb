@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { RecentWork } from "@/components/sections/RecentWork";
 import { Services } from "@/components/sections/Services";
 import { About } from "@/components/sections/About";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
@@ -23,6 +24,7 @@ export default function Home() {
     <>
       <JsonLd data={faqSchema(faqs)} />
       <Hero />
+      <RecentWork />
       <Services />
       <WhyChooseUs />
       <Projects />

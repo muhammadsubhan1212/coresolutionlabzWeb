@@ -51,7 +51,7 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150",
           onDark ? "border-transparent bg-primary" : scrolled ? "border-border bg-white" : "border-transparent bg-white"
         )}
       >
@@ -65,7 +65,7 @@ export function Header() {
               className="h-9 w-9"
               priority
             />
-            <span className={cn("font-heading text-[19px] font-semibold leading-none tracking-tight", onDark ? "text-white" : "text-primary")}>
+            <span className={cn("font-heading text-[19px] font-semibold leading-none tracking-tight transition-colors duration-150", onDark ? "text-white" : "text-primary")}>
               CoreSolution<span className={onDark ? "text-secondary-400" : "text-secondary"}>Labz</span>
             </span>
           </Link>
@@ -79,7 +79,7 @@ export function Header() {
                   href={linkHref(link.href)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "py-2 text-[15px] font-medium transition-colors duration-200",
+                    "py-2 text-[15px] font-medium transition-colors duration-150",
                     onDark
                       ? isActive ? "text-secondary-400" : "text-white hover:text-secondary-400"
                       : isActive ? "text-secondary" : "text-primary hover:text-secondary"
