@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -164,6 +165,7 @@ export default function RootLayout({
 
         <FloatingWidgets />
         <AnalyticsEvents />
+        <Analytics />
 
         {/* Organization and Website Structured Data */}
         <script

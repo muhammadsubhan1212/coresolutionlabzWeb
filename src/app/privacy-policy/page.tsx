@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
     <section className="section-padding pt-36! lg:pt-44!">
       <Container className="max-w-3xl">
         <h1 className="text-3xl font-semibold text-primary sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-muted">Last updated: January 2026</p>
+        <p className="mt-3 text-sm text-muted">Last updated: December 2026</p>
 
         <div className="mt-10 flex flex-col gap-8 text-[15px] leading-relaxed text-primary/85">
           <p>
@@ -34,6 +34,18 @@ export default function PrivacyPolicyPage() {
               address, phone number, and project details submitted through our contact form. We
               may also collect limited technical information, such as browser type and device
               information, to help us improve our website.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold text-primary">Website Analytics & Cookies</h2>
+            <p className="mt-3 text-muted">
+              We count visits to understand how people use this website: which pages are viewed, which
+              site or search brought the visitor here, and the country, device and browser used. We use
+              two services for this. Vercel Web Analytics counts visits without using cookies. Google
+              Analytics sets cookies in your browser and processes this information under Google&apos;s
+              own privacy policy. You can block or delete these cookies in your browser settings, and
+              the website will still work.
             </p>
           </div>
 

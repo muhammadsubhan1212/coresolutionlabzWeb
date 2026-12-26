@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { url: url("/about"), lastModified: CONTENT_UPDATED, changeFrequency: "yearly", priority: 0.6 },
-    { url: url("/privacy-policy"), lastModified: new Date("2026-01-01"), changeFrequency: "yearly", priority: 0.2 },
+    { url: url("/privacy-policy"), lastModified: new Date("2026-12-26"), changeFrequency: "yearly", priority: 0.2 },
     { url: url("/terms-of-service"), lastModified: new Date("2026-01-01"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }
