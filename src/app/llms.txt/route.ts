@@ -2,6 +2,7 @@ import { faqs, siteConfig } from "@/lib/data";
 import { servicePages } from "@/lib/servicePages";
 import { marketPages } from "@/lib/markets";
 import { blogPosts } from "@/lib/blogPosts";
+import { tailorPos } from "@/lib/solutions";
 
 export const dynamic = "force-static";
 
@@ -16,6 +17,9 @@ export function GET() {
     "",
     "## Services",
     ...servicePages.map((s) => `- [${s.name}](${u(`/services/${s.slug}`)}): ${s.metaDescription}`),
+    "",
+    "## Solutions",
+    `- [${tailorPos.name}](${u(tailorPos.path)}): ${tailorPos.metaDescription}`,
     "",
     "## Countries we serve",
     ...marketPages.map((m) => `- [${m.seoTitle}](${u(`/${m.slug}`)})`),

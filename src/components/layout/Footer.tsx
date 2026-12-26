@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LinkedInIcon, FacebookIcon } from "@/components/icons/SocialIcons";
 import { navLinks, services, siteConfig, socialLinks as socials } from "@/lib/data";
+import { tailorPos } from "@/lib/solutions";
 
 const socialLinks = [
   { icon: FacebookIcon, label: "Facebook", href: socials.facebook },
@@ -69,6 +70,11 @@ export function Footer() {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link href={tailorPos.path} className="text-[14.5px] text-white/75 transition-colors duration-200 hover:text-white">
+                      {tailorPos.name}
+                    </Link>
+                  </li>
                 </ul>
               </div>
 

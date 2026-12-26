@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/data";
 import { servicePages } from "@/lib/servicePages";
 import { marketPages } from "@/lib/markets";
 import { blogPosts } from "@/lib/blogPosts";
+import { tailorPos } from "@/lib/solutions";
 
 // Bump this date whenever page content changes, so lastModified stays truthful.
 const CONTENT_UPDATED = new Date("2026-12-26");
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: url(tailorPos.path), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/pricing"), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/blog"), lastModified: CONTENT_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     ...blogPosts.map((p) => ({
