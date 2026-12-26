@@ -5,7 +5,7 @@ import { marketPages } from "@/lib/markets";
 import { blogPosts } from "@/lib/blogPosts";
 
 // Bump this date whenever page content changes, so lastModified stays truthful.
-const CONTENT_UPDATED = new Date("2026-12-24");
+const CONTENT_UPDATED = new Date("2026-12-26");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path}`;

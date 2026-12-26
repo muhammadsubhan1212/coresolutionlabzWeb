@@ -122,6 +122,32 @@ export default async function BlogPostPage({ params }: Props) {
                   {paragraph}
                 </p>
               ))}
+              {section.table && (
+                <div className="overflow-x-auto rounded-xl border border-border">
+                  <table className="w-full text-left text-[14.5px]">
+                    <thead>
+                      <tr className="border-b border-border bg-surface">
+                        {section.table.headers.map((h) => (
+                          <th key={h} className="px-4 py-3 font-bold text-primary/70 sm:px-5">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, ri) => (
+                        <tr key={ri} className={ri < section.table!.rows.length - 1 ? "border-b border-border" : ""}>
+                          {row.map((cell, ci) => (
+                            <td key={ci} className="px-4 py-3 text-muted sm:px-5">
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           ))}
         </Container>
