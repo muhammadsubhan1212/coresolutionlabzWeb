@@ -278,11 +278,12 @@ export const khayati: Project = {
 
 export const workplexa: Project = {
   name: "Workplexa",
-  slug: "workplexa",
+  slug: "workplexa-site",
   type: "Timesheet and budget software",
   stack: "Next.js and ASP.NET Core",
   description:
-    "Timesheets and project budgets for engineering and other project-based firms. Every hour is booked against a budget, approved at two levels and reported as money.",
+    "Timesheets, approvals and project budgets in one place, for agencies, consultancies, IT and engineering firms. Every hour a team books shows up as money on the right project.",
+  url: "https://workplexa.online",
 };
 
 export const concepts: Project[] = [

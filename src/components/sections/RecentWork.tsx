@@ -5,10 +5,10 @@ import { khayati, projects, workplexa } from "@/lib/data";
 const pick = (slug: string) => projects.filter((p) => p.slug === slug);
 
 const items = [
+  workplexa,
   ...pick("munchies"),
   khayati,
   ...pick("vwrap"),
-  workplexa,
   ...pick("farminity"),
   ...pick("direct-financial-markets"),
 ];

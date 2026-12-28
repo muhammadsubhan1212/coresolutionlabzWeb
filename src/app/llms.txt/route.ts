@@ -1,4 +1,4 @@
-import { faqs, siteConfig } from "@/lib/data";
+import { faqs, khayati, siteConfig, workplexa } from "@/lib/data";
 import { servicePages } from "@/lib/servicePages";
 import { marketPages } from "@/lib/markets";
 import { blogPosts } from "@/lib/blogPosts";
@@ -20,6 +20,10 @@ export function GET() {
     "",
     "## Solutions",
     `- [${tailorPos.name}](${u(tailorPos.path)}): ${tailorPos.metaDescription}`,
+    "",
+    "## Products and apps we built",
+    `- [${workplexa.name}](${workplexa.url}): ${workplexa.description}`,
+    `- ${khayati.name}: ${khayati.description}`,
     "",
     "## Countries we serve",
     ...marketPages.map((m) => `- [${m.seoTitle}](${u(`/${m.slug}`)})`),

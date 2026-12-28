@@ -4,10 +4,10 @@ import { HeroShowcase, type Slide } from "@/components/sections/HeroShowcase";
 import { siteConfig } from "@/lib/data";
 
 const slides: Slide[] = [
+  { name: "Workplexa", type: "Timesheet and budget software", screen: "workplexa-site", phone: "workplexa-phone" },
   { name: "Munchies Bubble Tea", type: "Cafe website", screen: "munchies", phone: "munchies-phone" },
   { name: "KHAYATI", type: "Tailoring marketplace app", screen: "khayati", phone: "khayati-app-products" },
   { name: "Vwrap", type: "Advertising agency website", screen: "vwrap", phone: "vwrap-phone" },
-  { name: "Workplexa", type: "Timesheet and budget software", screen: "workplexa", phone: "workplexa-phone" },
   { name: "Farminity", type: "Farm-stay booking website", screen: "farminity", phone: "farminity-phone" },
   {
     name: "Direct Financial Markets",

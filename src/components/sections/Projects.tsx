@@ -1,10 +1,17 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Phone } from "@/components/ui/Phone";
-import { concepts, khayati, projects, workplexa } from "@/lib/data";
+import { concepts, khayati, projects, siteConfig, workplexa } from "@/lib/data";
 
 const pictured = ["united-markets", "seo-wire", "qfinishes", "alpha-vision", "john-lubinski"];
+
+const workplexaScreens = [
+  { src: "workplexa-timesheet", title: "Weekly timesheet" },
+  { src: "workplexa-approvals", title: "Approvals" },
+  { src: "workplexa-budgets", title: "Project budgets" },
+];
 
 function Screen({ src, alt, sizes, ratio = "aspect-[16/10]" }: { src: string; alt: string; sizes: string; ratio?: string }) {
   return (
@@ -38,7 +45,50 @@ export function Projects() {
           Apps, business software and websites we&apos;ve built
         </h2>
 
-        <article id="work-khayati" className="scroll-mt-24 overflow-hidden rounded-2xl bg-[#00453f] text-white">
+        <article id="work-workplexa" className="scroll-mt-24 overflow-hidden rounded-2xl bg-[#0a2745] text-white">
+          <div className="grid items-center gap-x-12 lg:grid-cols-[1fr_1.3fr]">
+            <div className="flex flex-col items-start gap-6 p-6 pt-10 sm:p-10 lg:py-14 lg:pl-14 lg:pr-0">
+              <h3 className="text-[clamp(2rem,1.4rem+1.9vw,3.1rem)] font-semibold leading-none text-white">{workplexa.name}</h3>
+              <p className="max-w-[52ch] text-[17px] leading-relaxed text-[#d3e3f0]">
+                Software designed and built by {siteConfig.name}. {workplexa.description}
+              </p>
+              <div className="w-full">
+                <Facts
+                  line="border-white/25"
+                  label="text-[#d3e3f0]"
+                  rows={[
+                    ["Web and Android", "The same work, budgets and approvals on both"],
+                    ["Two-level approvals", "A wrong line goes back on its own, with a note"],
+                    ["Live project cost", "Rate cards turn hours into cost before it is too late to act"],
+                  ]}
+                />
+              </div>
+              <Button href={workplexa.url!} target="_blank" rel="noopener noreferrer" variant="light">
+                Visit workplexa.online
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Button>
+            </div>
+            <div className="relative px-5 pb-4 pt-2 sm:px-10 lg:py-14 lg:pl-0 lg:pr-14">
+              <Screen src="workplexa-site" alt="Workplexa website: know what a project costs while you can still change it" sizes="(max-width: 1024px) 90vw, 680px" />
+              <Phone
+                src="workplexa-phone"
+                alt="Workplexa Android app home screen"
+                sizes="150px"
+                className="absolute bottom-0 right-3 hidden w-[132px] rounded-[1.4rem] p-[5px] sm:block lg:bottom-6 lg:right-7 [&>div]:rounded-[1.1rem]"
+              />
+            </div>
+          </div>
+          <ul className="grid gap-6 p-5 pt-8 sm:grid-cols-3 sm:gap-5 sm:p-10 lg:px-14 lg:pb-14 lg:pt-2">
+            {workplexaScreens.map((screen) => (
+              <li key={screen.src}>
+                <Screen src={screen.src} alt={`Workplexa ${screen.title.toLowerCase()} screen with sample data`} sizes="(max-width: 640px) 90vw, 410px" />
+                <p className="pt-3 text-[15px] font-semibold">{screen.title}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article id="work-khayati" className="mt-6 scroll-mt-24 lg:mt-8 overflow-hidden rounded-2xl bg-[#00453f] text-white">
           <div className="grid gap-x-14 lg:grid-cols-[1fr_1.25fr]">
             <div className="flex flex-col gap-6 p-6 pt-10 sm:p-10 lg:py-16 lg:pl-14 lg:pr-0">
               <h3 className="text-[clamp(2rem,1.4rem+1.9vw,3.1rem)] font-semibold leading-none text-white">{khayati.name}</h3>
@@ -66,34 +116,6 @@ export function Projects() {
           </div>
         </article>
 
-        <article id="work-workplexa" className="mt-6 scroll-mt-24 overflow-hidden rounded-2xl bg-surface lg:mt-8">
-          <div className="grid items-center gap-x-14 lg:grid-cols-[1.45fr_1fr]">
-            <div className="relative order-2 px-5 pb-8 sm:px-10 lg:order-1 lg:py-14 lg:pl-14 lg:pr-6">
-              <div className="overflow-hidden rounded-xl border border-border shadow-soft">
-                <Screen src="workplexa" alt="Workplexa dashboard with project hours and budgets" sizes="(max-width: 1024px) 90vw, 740px" ratio="aspect-[16/9]" />
-              </div>
-              <Phone
-                src="workplexa-phone"
-                alt="Workplexa Android app home screen"
-                sizes="180px"
-                className="absolute -bottom-10 right-8 hidden w-[172px] sm:block lg:-right-6 lg:bottom-4"
-              />
-            </div>
-            <div className="order-1 flex flex-col gap-6 p-6 pt-10 text-primary sm:p-10 lg:order-2 lg:py-14 lg:pl-6 lg:pr-14">
-              <h3 className="text-[clamp(2rem,1.4rem+1.9vw,3.1rem)] font-semibold leading-none">{workplexa.name}</h3>
-              <p className="max-w-[52ch] text-[17px] leading-relaxed text-muted">{workplexa.description}</p>
-              <Facts
-                line="border-primary/20"
-                label="text-muted"
-                rows={[
-                  ["Web and Android", "The same work, budgets and approvals on both"],
-                  ["Budget control", "Rate cards, reserves and hours left on every project"],
-                  ["Dashboards and reports", "By office, department and project"],
-                ]}
-              />
-            </div>
-          </div>
-        </article>
 
         <h3 className="pb-8 pt-20 text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] font-semibold leading-tight lg:pt-28">
           Websites, live today
