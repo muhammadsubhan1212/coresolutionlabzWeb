@@ -13,6 +13,8 @@ type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
+const linkClass = "font-semibold text-secondary underline underline-offset-4 hover:text-primary";
+
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
 }
@@ -147,6 +149,23 @@ export default async function BlogPostPage({ params }: Props) {
                     </tbody>
                   </table>
                 </div>
+              )}
+              {section.links && (
+                <ul className="flex list-disc flex-col gap-2 pl-5 text-[15.5px] text-muted">
+                  {section.links.map((l) => (
+                    <li key={l.href}>
+                      {l.href.startsWith("/") ? (
+                        <Link href={l.href} className={linkClass}>
+                          {l.label}
+                        </Link>
+                      ) : (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                          {l.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               )}
             </section>
           ))}

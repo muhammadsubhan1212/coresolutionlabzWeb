@@ -185,7 +185,11 @@ export default function Page() {
             </p>
             <p className="text-[15.5px] leading-relaxed text-muted">
               Connecting to ZATCA&apos;s Fatoora platform is separate work that we plan and quote with you. Your accountant
-              should confirm what applies to your shop. Read more about our work in{" "}
+              should confirm what applies to your shop. Our guide explains{" "}
+              <Link href="/blog/zatca-e-invoicing-pos-billing-software" className={link}>
+                what ZATCA requires from POS software
+              </Link>
+              . Read more about our work in{" "}
               <Link href="/uae" className={link}>the UAE</Link> and{" "}
               <Link href="/saudi-arabia" className={link}>Saudi Arabia</Link>.
             </p>
