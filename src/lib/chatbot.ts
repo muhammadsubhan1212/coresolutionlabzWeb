@@ -1,177 +1,70 @@
-import { faqs, industries, processSteps, services, siteConfig } from "@/lib/data";
+import { siteConfig } from "@/lib/data";
 
 export type QuickReply = { label: string; message: string };
+
+export type WhatsappTeam = "sales" | "technical";
 
 export type BotResponse = {
   text: string;
   quickReplies?: QuickReply[];
+  whatsapp?: WhatsappTeam | false;
+  page?: { label: string; path: string };
 };
 
-type Intent = {
-  id: string;
-  keywords: string[];
-  respond: () => BotResponse;
-};
+export type ChatTurn = { role: "bot" | "user"; text: string };
 
-function normalize(input: string) {
-  return input
-    .toLowerCase()
-    .replace(/[^\w\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+// The shared chat backend. The AI keys live there, never in this website.
+const CHAT_API =
+  process.env.NEXT_PUBLIC_CHAT_API_URL ||
+  (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "https://websites-chat-api.vercel.app");
 
-function scoreKeywords(message: string, keywords: string[]) {
-  let score = 0;
-  for (const keyword of keywords) {
-    if (message.includes(keyword)) score += keyword.split(" ").length;
-  }
-  return score;
-}
-
-const defaultQuickReplies: QuickReply[] = [
-  { label: "Our services", message: "What services do you offer?" },
-  { label: "Pricing", message: "How much does a project cost?" },
-  { label: "Talk to a human", message: "I want to talk to a human" },
-];
-
-const intents: Intent[] = [
-  {
-    id: "greeting",
-    keywords: ["hi", "hello", "hey", "salam", "assalam", "asalam", "good morning", "good evening", "good afternoon"],
-    respond: () => ({
-      text: `Hey there 👋 I'm the ${siteConfig.name} assistant. I can tell you about our services, pricing, process, or how to reach the team. What would you like to know?`,
-      quickReplies: defaultQuickReplies,
-    }),
-  },
-  {
-    id: "thanks",
-    keywords: ["thank", "thanks", "shukriya", "appreciate", "great help", "awesome thanks"],
-    respond: () => ({
-      text: "You're very welcome! Anything else you'd like to know about our services or process?",
-      quickReplies: defaultQuickReplies,
-    }),
-  },
-  {
-    id: "pricing",
-    keywords: ["price", "pricing", "cost", "budget", "quote", "how much", "rate", "charges", "fees"],
-    respond: () => ({
-      text: faqs.find((f) => f.question.toLowerCase().includes("price"))?.answer ??
-        "We scope every project individually and provide a fixed-quote or milestone-based estimate before any work begins — no surprises. Share a bit about your project and we'll get you a real number.",
-      quickReplies: [
-        { label: "Get a free consultation", message: "I want a free consultation" },
-        { label: "Our services", message: "What services do you offer?" },
-      ],
-    }),
-  },
-  {
-    id: "process",
-    keywords: ["process", "how do you work", "how it works", "timeline", "steps", "engagement", "methodology"],
-    respond: () => ({
-      text: `Every engagement follows the same disciplined process: ${processSteps
-        .map((s) => s.title)
-        .join(" → ")}. You'll always know what phase you're in and what's next.`,
-      quickReplies: defaultQuickReplies,
-    }),
-  },
-  {
-    id: "industries",
-    keywords: ["industry", "industries", "sector", "domain", "vertical", "who do you work with"],
-    respond: () => ({
-      text: `We bring domain experience across ${industries
-        .slice(0, 5)
-        .map((i) => i.name)
-        .join(", ")}, and more. Which industry are you in?`,
-      quickReplies: defaultQuickReplies,
-    }),
-  },
-  {
-    id: "human",
-    keywords: ["human", "agent", "talk to someone", "real person", "representative", "call me", "speak to", "team member"],
-    respond: () => ({
-      text: `Happy to connect you directly. You can WhatsApp us at ${siteConfig.phone}, call ${siteConfig.phoneSecondary}, or email ${siteConfig.email} — someone from the team will respond within one business day.`,
-      quickReplies: [{ label: "Open WhatsApp", message: "whatsapp" }],
-    }),
-  },
-  {
-    id: "contact",
-    keywords: ["contact", "email", "phone", "number", "address", "location", "office", "reach you", "where are you"],
-    respond: () => ({
-      text: `You can reach us at ${siteConfig.email}, or call ${siteConfig.phone} / ${siteConfig.phoneSecondary}. Our office is at ${siteConfig.location}.`,
-      quickReplies: defaultQuickReplies,
-    }),
-  },
-];
-
-for (const service of services) {
-  intents.push({
-    id: service.slug,
-    keywords: [
-      service.title.toLowerCase(),
-      service.shortTitle.toLowerCase(),
-      ...service.slug.split("-"),
-    ],
-    respond: () => ({
-      text: `${service.description} Key focus areas: ${service.points.join(", ")}.`,
-      quickReplies: [
-        { label: "Get a free consultation", message: "I want a free consultation" },
-        { label: "See other services", message: "What services do you offer?" },
-      ],
-    }),
-  });
-}
-
-intents.push({
-  id: "services-overview",
-  keywords: ["service", "services", "what do you do", "what do you offer", "offer", "capabilities", "help with"],
-  respond: () => ({
-    text: `We cover the full stack: ${services.map((s) => s.shortTitle).join(", ")}. Ask about any of these and I'll go deeper.`,
-    quickReplies: services.slice(0, 4).map((s) => ({ label: s.shortTitle, message: s.title })),
-  }),
-});
-
-intents.push({
-  id: "consultation",
-  keywords: ["consultation", "free consultation", "book a call", "schedule", "get started", "start a project", "hire you"],
-  respond: () => ({
-    text: "Great — the fastest way to get started is the contact form below, or WhatsApp us directly and we'll schedule a free consultation within one business day.",
-    quickReplies: [{ label: "Open WhatsApp", message: "whatsapp" }],
-  }),
-});
-
-for (const faq of faqs) {
-  const keywords = normalize(faq.question)
-    .split(" ")
-    .filter((w) => w.length > 3);
-  intents.push({
-    id: `faq-${faq.question.slice(0, 12)}`,
-    keywords,
-    respond: () => ({ text: faq.answer, quickReplies: defaultQuickReplies }),
-  });
-}
-
-const fallback: BotResponse = {
-  text: "I want to make sure you get a proper answer — could you rephrase that, or pick one of the topics below? For anything specific, our team typically replies within one business day.",
-  quickReplies: defaultQuickReplies,
-};
-
-export function getBotReply(rawMessage: string): BotResponse {
-  const message = normalize(rawMessage);
-  if (!message) return fallback;
-
-  let best: { intent: Intent; score: number } | null = null;
-  for (const intent of intents) {
-    const score = scoreKeywords(message, intent.keywords);
-    if (score > 0 && (!best || score > best.score)) {
-      best = { intent, score };
+/** Sends the conversation to the AI and returns its answer. Never throws. */
+export async function getBotReply(turns: ChatTurn[], retry = true): Promise<BotResponse> {
+  try {
+    const res = await fetch(`${CHAT_API}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        site: "coresolutionlabz",
+        messages: turns.slice(-10).map((t) => ({ role: t.role === "user" ? "user" : "assistant", content: t.text })),
+      }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    const data: { reply?: string; whatsapp?: WhatsappTeam | false; page?: { label: string; url: string } } = await res.json();
+    if (!data.reply) throw new Error("No reply");
+    return {
+      text: data.reply,
+      whatsapp: data.whatsapp,
+      page: data.page && { label: data.page.label, path: new URL(data.page.url).pathname },
+    };
+  } catch {
+    if (retry) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      return getBotReply(turns, false);
     }
+    return { text: "Sorry, I can't answer right now. Message us on WhatsApp and the team will reply.", whatsapp: "sales" };
   }
+}
 
-  if (best) return best.intent.respond();
-  return fallback;
+/** Both WhatsApp numbers, the better one for this chat first, with what the visitor already typed. */
+export function whatsappOptions(turns: ChatTurn[], first: WhatsappTeam = "sales") {
+  const asked = turns.filter((t) => t.role === "user").map((t) => t.text).join(" / ").slice(0, 400);
+  const text = asked
+    ? `Hi, I was chatting on your website. ${asked}`
+    : "Hi! I found you via the CoreSolutionLabz website and I'd like to know more.";
+  const link = (number: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  const options = [
+    { id: "sales", label: "Quotes and support", href: link(siteConfig.whatsappNumber) },
+    { id: "technical", label: "Technical help", href: link(siteConfig.whatsappTechnical) },
+  ];
+  return first === "technical" ? options.reverse() : options;
 }
 
 export const initialGreeting: BotResponse = {
-  text: `Hi! I'm the ${siteConfig.name} assistant 👋 Ask me about our services, pricing, process, or how to get in touch — I'll do my best to help, and connect you with the team for anything more specific.`,
-  quickReplies: defaultQuickReplies,
+  text: `Hi! I'm the ${siteConfig.name} AI assistant. What would you like to build or improve?`,
+  quickReplies: [
+    { label: "I need a website", message: "I need a website for my business" },
+    { label: "I need an app or software", message: "I need an app or custom software" },
+    { label: "How much does it cost?", message: "How much does a project cost?" },
+  ],
 };

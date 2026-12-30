@@ -11,6 +11,7 @@ export const siteConfig = {
   phone: "+92 312 2264055",
   phoneSecondary: "+92 319 6869553",
   whatsappNumber: "923122264055",
+  whatsappTechnical: "923196869553",
   location:
     "CoreSolutionLabz, c/o Strategix Marketing Co., St. 4, Jahangir Town, Block H, Gulzar-e-Hijri, Scheme 33, Karachi, Pakistan 74700",
   address: {

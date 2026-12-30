@@ -2,18 +2,14 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, X, Send } from "lucide-react";
-import { getBotReply, initialGreeting, type QuickReply } from "@/lib/chatbot";
+import { getBotReply, initialGreeting, whatsappOptions, type BotResponse } from "@/lib/chatbot";
 import { siteConfig } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-type Message = {
-  id: string;
-  role: "bot" | "user";
-  text: string;
-  quickReplies?: QuickReply[];
-};
+type Message = BotResponse & { id: string; role: "bot" | "user" };
 
 let idCounter = 0;
 function nextId() {
@@ -45,31 +41,18 @@ export function ChatWidget({
     setHasOpenedOnce(true);
   }
 
-  function sendMessage(text: string) {
+  async function sendMessage(text: string) {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || isTyping) return;
 
-    if (trimmed.toLowerCase() === "whatsapp") {
-      window.open(
-        `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hi! I found you via the CoreSolutionLabz website and I'd like to know more.")}`,
-        "_blank"
-      );
-      return;
-    }
-
-    setMessages((prev) => [...prev, { id: nextId(), role: "user", text: trimmed }]);
+    const next: Message[] = [...messages, { id: nextId(), role: "user", text: trimmed }];
+    setMessages(next);
     setInput("");
     setIsTyping(true);
 
-    const delay = 500 + Math.min(trimmed.length * 12, 700);
-    window.setTimeout(() => {
-      const reply = getBotReply(trimmed);
-      setIsTyping(false);
-      setMessages((prev) => [
-        ...prev,
-        { id: nextId(), role: "bot", text: reply.text, quickReplies: reply.quickReplies },
-      ]);
-    }, delay);
+    const reply = await getBotReply(next);
+    setIsTyping(false);
+    setMessages((prev) => [...prev, { id: nextId(), role: "bot", ...reply }]);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -100,7 +83,7 @@ export function ChatWidget({
                   <p className="text-[14.5px] font-semibold text-white">{siteConfig.name} Assistant</p>
                   <p className="flex items-center gap-1.5 text-[12px] text-white/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    Automated · replies instantly
+                    AI assistant · replies in seconds
                   </p>
                 </div>
               </div>
@@ -114,12 +97,12 @@ export function ChatWidget({
               </button>
             </div>
 
-            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-surface px-4 py-5">
+            <div ref={scrollRef} role="log" aria-live="polite" className="flex-1 space-y-4 overflow-y-auto bg-surface px-4 py-5">
               {messages.map((message) => (
                 <div key={message.id} className="flex flex-col gap-2">
                   <div
                     className={cn(
-                      "max-w-[85%] rounded-2xl px-4 py-2.5 text-[13.5px] leading-relaxed",
+                      "max-w-[85%] whitespace-pre-line break-words rounded-2xl px-4 py-2.5 text-[13.5px] leading-relaxed",
                       message.role === "bot"
                         ? "self-start rounded-bl-sm bg-white text-primary shadow-sm"
                         : "self-end rounded-br-sm bg-primary text-white"
@@ -127,7 +110,34 @@ export function ChatWidget({
                   >
                     {message.text}
                   </div>
-                  {message.role === "bot" && message.quickReplies ? (
+                  {message.page ? (
+                    <Link
+                      href={message.page.path}
+                      onClick={() => onOpenChange(false)}
+                      className="self-start text-[13px] font-semibold text-secondary underline underline-offset-2"
+                    >
+                      {message.page.label}
+                    </Link>
+                  ) : null}
+                  {message.whatsapp ? (
+                    <div className="flex flex-col items-start gap-2">
+                      <span className="text-[12px] text-muted">Continue on WhatsApp</span>
+                      {whatsappOptions(messages, message.whatsapp).map((option, n) => (
+                        <a
+                          key={option.id}
+                          href={option.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`rounded-full border border-[#0f7a3d] px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 ${
+                            n === 0 ? "bg-[#0f7a3d] text-white hover:bg-[#0b6231]" : "bg-white text-[#0f7a3d] hover:bg-[#eef7f1]"
+                          }`}
+                        >
+                          {option.label}
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                  {message.quickReplies && messages.length === 1 ? (
                     <div className="flex flex-wrap gap-2">
                       {message.quickReplies.map((reply) => (
                         <button
@@ -161,6 +171,7 @@ export function ChatWidget({
             <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-border bg-white p-3">
               <input
                 type="text"
+                maxLength={1000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type your question..."
@@ -169,13 +180,25 @@ export function ChatWidget({
               />
               <button
                 type="submit"
-                disabled={!input.trim()}
+                disabled={isTyping || !input.trim()}
                 aria-label="Send message"
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-all duration-200 hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Send size={16} />
               </button>
             </form>
+            <p className="bg-white px-4 pb-3 text-[11px] leading-snug text-muted">
+              AI can make mistakes. Don&apos;t share passwords or ID numbers.{" "}
+              WhatsApp a person:{" "}
+              {whatsappOptions(messages).map((option, n) => (
+                <span key={option.id}>
+                  {n > 0 ? " or " : null}
+                  <a href={option.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                    {option.label}
+                  </a>
+                </span>
+              ))}
+            </p>
           </motion.div>
         ) : null}
       </AnimatePresence>
