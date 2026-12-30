@@ -6,7 +6,7 @@ import { blogPosts } from "@/lib/blogPosts";
 import { tailorPos } from "@/lib/solutions";
 
 // Bump this date whenever page content changes, so lastModified stays truthful.
-const CONTENT_UPDATED = new Date("2026-12-29");
+const CONTENT_UPDATED = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path}`;
