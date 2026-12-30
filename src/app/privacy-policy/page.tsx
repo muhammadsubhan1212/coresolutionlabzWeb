@@ -54,7 +54,8 @@ export default function PrivacyPolicyPage() {
             <p className="mt-3 text-muted">
               The chat assistant on this website is an AI. What you type in it is sent to our chat server
               and to an AI provider (Groq, Cloudflare or OpenRouter) to write the answer. We do not save
-              the conversation. Please do not type passwords, ID numbers or payment details in the chat.
+              the conversation. If you ask to contact us, it may ask for your name, email and phone number. You can say no. They are used only to write the WhatsApp message that you send yourself.
+              Please do not type passwords, ID numbers or payment details in the chat.
             </p>
           </div>
 

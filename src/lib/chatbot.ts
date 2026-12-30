@@ -8,6 +8,8 @@ export type BotResponse = {
   text: string;
   quickReplies?: QuickReply[];
   whatsapp?: WhatsappTeam | false;
+  /** The WhatsApp message, already written from the chat. */
+  message?: string;
   page?: { label: string; path: string };
 };
 
@@ -26,15 +28,16 @@ export async function getBotReply(turns: ChatTurn[], retry = true): Promise<BotR
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         site: "coresolutionlabz",
-        messages: turns.slice(-10).map((t) => ({ role: t.role === "user" ? "user" : "assistant", content: t.text })),
+        messages: turns.slice(-30).map((t) => ({ role: t.role === "user" ? "user" : "assistant", content: t.text })),
       }),
       signal: AbortSignal.timeout(30_000),
     });
-    const data: { reply?: string; whatsapp?: WhatsappTeam | false; page?: { label: string; url: string } } = await res.json();
+    const data: { reply?: string; whatsapp?: WhatsappTeam | false; message?: string; page?: { label: string; url: string } } = await res.json();
     if (!data.reply) throw new Error("No reply");
     return {
       text: data.reply,
       whatsapp: data.whatsapp,
+      message: data.message,
       page: data.page && { label: data.page.label, path: new URL(data.page.url).pathname },
     };
   } catch {
@@ -46,12 +49,12 @@ export async function getBotReply(turns: ChatTurn[], retry = true): Promise<BotR
   }
 }
 
-/** Both WhatsApp numbers, the better one for this chat first, with what the visitor already typed. */
-export function whatsappOptions(turns: ChatTurn[], first: WhatsappTeam = "sales") {
+/** Both WhatsApp numbers, the better one for this chat first, with a message that is already written from the chat. */
+export function whatsappOptions(turns: ChatTurn[], first: WhatsappTeam = "sales", message = "") {
   const asked = turns.filter((t) => t.role === "user").map((t) => t.text).join(" / ").slice(0, 400);
-  const text = asked
+  const text = message || (asked
     ? `Hi, I was chatting on your website. ${asked}`
-    : "Hi! I found you via the CoreSolutionLabz website and I'd like to know more.";
+    : "Hi! I found you via the CoreSolutionLabz website and I'd like to know more.");
   const link = (number: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
   const options = [
     { id: "sales", label: "Quotes and support", href: link(siteConfig.whatsappNumber) },

@@ -122,7 +122,7 @@ export function ChatWidget({
                   {message.whatsapp ? (
                     <div className="flex flex-col items-start gap-2">
                       <span className="text-[12px] text-muted">Continue on WhatsApp</span>
-                      {whatsappOptions(messages, message.whatsapp).map((option, n) => (
+                      {whatsappOptions(messages, message.whatsapp, message.message).map((option, n) => (
                         <a
                           key={option.id}
                           href={option.href}
@@ -188,16 +188,7 @@ export function ChatWidget({
               </button>
             </form>
             <p className="bg-white px-4 pb-3 text-[11px] leading-snug text-muted">
-              AI can make mistakes. Don&apos;t share passwords or ID numbers.{" "}
-              WhatsApp a person:{" "}
-              {whatsappOptions(messages).map((option, n) => (
-                <span key={option.id}>
-                  {n > 0 ? " or " : null}
-                  <a href={option.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-                    {option.label}
-                  </a>
-                </span>
-              ))}
+              AI can make mistakes. Don&apos;t share passwords or ID numbers.
             </p>
           </motion.div>
         ) : null}
