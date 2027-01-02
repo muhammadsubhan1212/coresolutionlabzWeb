@@ -38,6 +38,165 @@ export const blogConfig = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "shopify-vs-custom-nextjs-store",
+    title: "Shopify vs a Custom Next.js Store: How to Choose",
+    seoTitle: "Shopify vs a Custom Next.js Store",
+    metaDescription:
+      "Shopify or a custom Next.js store? Compare launch speed, checkout, payments, Arabic pages, monthly fees and upkeep, with a table for UAE, Saudi and Pakistan stores.",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    author: { name: "Muhammad Subhan" },
+    image: "/assets/illustrations/website-development.png",
+    imageAlt: "Website and online store illustration",
+    readingTime: "8 min read",
+    excerpt:
+      "Shopify is usually the faster way to open a store. A custom Next.js store fits when the buying flow, speed or connections to your own systems cannot live inside a Shopify theme. This guide is for the person paying for the store.",
+    tags: ["shopify", "next.js", "ecommerce", "online store", "comparison"],
+    content: [
+      {
+        heading: "Should you choose Shopify or a custom Next.js store?",
+        body: [
+          "Choose Shopify if you want a working store quickly, with hosting, checkout, products and orders in one dashboard. Choose a custom Next.js store if the shopping experience, speed or links to your own systems cannot be done well with a Shopify theme and apps. Many Gulf and Pakistan stores start on Shopify. A custom build is the later step, not the first one.",
+          "We build both. Our ecommerce work includes Shopify stores and custom Next.js storefronts. You should know that while reading. A custom store is quoted for the work. As a showcase, a store can start from USD 500. The exact price is confirmed in writing before work starts.",
+          "The facts below come from Shopify's own pricing, payments and headless pages, and from the Next.js documentation, checked twice on 2 January 2027.",
+        ],
+        links: [
+          { label: "E-commerce development", href: "/services/ecommerce-development" },
+          { label: "Pricing and budget guide", href: "/pricing" },
+        ],
+      },
+      {
+        heading: "What is the difference between Shopify and a custom Next.js store?",
+        body: [
+          "Shopify is a hosted commerce platform. You add products, choose a theme, connect payments and shipping, and Shopify runs the checkout, hosting and SSL. Next.js is a React framework for building websites. A custom Next.js store is software your team owns: the pages, the cart rules and the connections to payments and stock.",
+          "There is also a middle path. Shopify's own headless docs describe a storefront you design yourself, while Shopify still holds products, cart and checkout. That is useful when a theme cannot give you the look or speed you need, but you still want Shopify to take the payment.",
+        ],
+        table: {
+          headers: ["", "Shopify theme store", "Custom Next.js store"],
+          rows: [
+            ["Who hosts it", "Shopify, included in the plan", "You, or a host such as Vercel"],
+            ["Checkout", "Shopify checkout", "Shopify checkout, or a checkout you build"],
+            ["Time to a first live store", "Usually shorter", "Usually longer"],
+            ["Design freedom", "Theme and apps, with limits", "The pages can follow your own flow"],
+            ["Monthly platform fee", "Shopify plan, plus paid apps", "Hosting and the tools you choose"],
+            ["Who maintains it", "Shopify updates the platform; you still update apps and products", "Your developers update the code, packages and server"],
+            ["Best fit", "Most catalogues with a standard checkout", "Unusual buying flows, high speed needs, or deep links to your own systems"],
+          ],
+        },
+      },
+      {
+        heading: "How much does Shopify cost compared with a custom store?",
+        body: [
+          "Shopify publishes its plan prices. On 2 January 2027 the pricing page listed Basic at USD 39 a month, or USD 29 a month if paid yearly; Grow at USD 105 or USD 89; Advanced at USD 399 or USD 359; and Plus from USD 2,300 a month. Shopify also listed a 3-day trial, then USD 1 a month for 3 months on most plans. Card rates and extra apps sit on top of the plan. Check the live pricing page before you buy, because Shopify changes these figures.",
+          "A custom Next.js store does not pay that Shopify plan fee unless you keep Shopify as the backend. You still pay for hosting, a domain, payment fees, and a developer when something breaks. Shopify's headless documentation says a headless storefront costs more to build and run than a theme, and that the merchant needs developers to maintain it after launch.",
+          "The cheaper first year is often Shopify, if a theme can sell your products. The custom store earns its cost when the theme would force you to change how you sell.",
+        ],
+        links: [
+          { label: "Shopify pricing", href: "https://www.shopify.com/pricing" },
+          { label: "Shopify: about headless commerce", href: "https://shopify.dev/docs/storefronts/headless" },
+        ],
+      },
+      {
+        heading: "What about payments in the UAE, Saudi Arabia and Pakistan?",
+        body: [
+          "Shopify Payments is not available in every country. On 2 January 2027 Shopify's supported-country list included the United Arab Emirates. Saudi Arabia and Pakistan were not on that list. If your business is in a country that is not listed, Shopify says you need a third-party payment provider.",
+          "That matters more than the theme. A store that cannot take the cards, wallets or cash-on-delivery your customers use will not sell, however fast the pages are. We set up the gateways your customers already trust, and cash on delivery where the business needs it.",
+          "Ask any builder, including us, which payment company will actually settle money to your business bank account. A logo on a checkout page is not the same as a live merchant account.",
+        ],
+        links: [
+          { label: "Shopify Payments supported countries", href: "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries" },
+        ],
+      },
+      {
+        heading: "Which is better for Arabic and English stores?",
+        body: [
+          "Shopify plans include storefront translation, and local currency display when Shopify Payments is available. A custom Next.js store can also be built in Arabic and English, with right-to-left layout. The quality depends on the design and on someone who reads Arabic testing every screen, not on the platform name.",
+          "The usual mistakes are the same on both: a back arrow that points the wrong way, mixed English product names in an Arabic sentence, and a checkout that still speaks only English. If Arabic is in your plans, say so before design starts.",
+        ],
+      },
+      {
+        heading: "When is a custom Next.js store the better choice?",
+        body: [
+          "Shopify's headless guide says to consider a custom storefront when themes and apps cannot support the experience, when your frontend is not Liquid, when you already have a website stack, or when a CMS has to sit inside the shop. Next.js itself is a React framework for full-stack web apps, with file-based pages and layouts.",
+          "In practice we look at a custom Next.js store when you need a buying flow Shopify does not offer, a very large catalogue that must stay fast, a wholesale portal, or a tight link to stock, accounts or a mobile app you already run. If none of those is true, a Shopify theme is usually enough.",
+          "A custom store is not automatically better for Google. Search depends on clear pages, speed, product information and links. A slow custom build can rank worse than a tidy Shopify store.",
+        ],
+        links: [
+          { label: "Next.js documentation", href: "https://nextjs.org/docs" },
+          { label: "Website development", href: "/services/web-development" },
+        ],
+      },
+      {
+        heading: "Which one should you pick for your type of store?",
+        body: [
+          "Start from how you sell, not from the technology. The table is our opinion from building stores, not a rule.",
+        ],
+        table: {
+          headers: ["Your situation", "We'd look first at", "Why"],
+          rows: [
+            ["New brand with a normal catalogue and checkout", "Shopify", "Hosting, checkout and orders are already built"],
+            ["You sell on Instagram or WhatsApp and need a first proper store", "Shopify", "Faster to launch and easier for staff to run"],
+            ["Theme cannot show the buying flow you need", "Custom Next.js, often with Shopify behind it", "You design the pages; Shopify can still take payment"],
+            ["Wholesale or B2B ordering with your own price rules", "Custom Next.js", "The rules often sit outside a standard theme"],
+            ["You already have a Next.js site and want to add a shop", "Custom Next.js storefront", "The new pages can live in the site you already own"],
+            ["No developer to look after the store later", "Shopify", "A custom store needs someone to maintain the code"],
+          ],
+        },
+      },
+      {
+        heading: "What should you ask before you sign?",
+        body: [
+          "Ask why this platform fits your products, payments and staff, and what would make the other choice better. Ask who owns the domain, the store admin and the source code. Ask which payment company will pay out to your bank. Ask what happens if an app or package stops being updated.",
+          "Then try a store they have built, on your own phone, in the language your customers use. If you are not sure, send us your product count, countries and payment needs. We will say which option we would use, even if the answer is that Shopify is enough.",
+        ],
+      },
+      {
+        heading: "Official sources",
+        body: [
+          "These pages were read twice on 2 January 2027. Shopify prices and country lists change, so check the live pages before you decide.",
+        ],
+        links: [
+          { label: "Shopify pricing", href: "https://www.shopify.com/pricing" },
+          { label: "Shopify Payments supported countries", href: "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries" },
+          { label: "Shopify: about headless commerce", href: "https://shopify.dev/docs/storefronts/headless" },
+          { label: "Next.js documentation", href: "https://nextjs.org/docs" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Shopify better than a custom Next.js store?",
+        answer:
+          "Not in every case. Shopify is usually better for a first store with a standard checkout. A custom Next.js store is better when the theme cannot support the buying flow, speed or connections you need.",
+      },
+      {
+        question: "Can a Next.js store still use Shopify checkout?",
+        answer:
+          "Yes. Shopify's headless setup lets you build the storefront yourself and still use Shopify for products, cart and checkout. That costs more to build and run than a theme.",
+      },
+      {
+        question: "Does Shopify Payments work in Saudi Arabia or Pakistan?",
+        answer:
+          "On 2 January 2027 Shopify's supported-country list included the UAE and did not list Saudi Arabia or Pakistan. In a country that is not listed, Shopify says you need a third-party payment provider. Check the live list before you decide.",
+      },
+      {
+        question: "Will a custom store rank better on Google?",
+        answer:
+          "Not by itself. Rankings depend on useful product pages, speed, clear information and links. A well-run Shopify store can outrank a slow custom store.",
+      },
+      {
+        question: "Can customers pay cash on delivery?",
+        answer:
+          "Yes, if the store is set up for it. We can offer cash on delivery beside card payments, and limit it by city or order value.",
+      },
+      {
+        question: "Which one does CoreSolutionLabz recommend first?",
+        answer:
+          "Shopify, unless the theme cannot do the job. We explain the choice in writing with the quote, before any work starts.",
+      },
+    ],
+  },
+  {
     slug: "flutter-vs-react-native-business-app",
     title: "Flutter vs React Native for a Business App: How to Choose",
     seoTitle: "Flutter vs React Native for a Business App",

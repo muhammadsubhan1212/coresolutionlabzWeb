@@ -278,7 +278,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Shopify or a custom Next.js store: which fits my business?",
         answer:
-          "Shopify fits most stores with up to a few thousand products and standard checkout needs, and it is the fastest to launch. A custom Next.js store fits when you need unusual buying flows, very high speed or deep integration with your own systems.",
+          "Shopify fits most stores with a standard checkout, and it is the fastest to launch. A custom Next.js store fits when you need unusual buying flows, very high speed or deep integration with your own systems. The full comparison is in our guide, Shopify vs a custom Next.js store.",
       },
       {
         question: "Can customers pay cash on delivery?",
