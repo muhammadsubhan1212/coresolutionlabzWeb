@@ -9,7 +9,7 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Pricing & Budget Guide",
   description:
-    "How much does custom software, a website or a mobile app cost? See CoreSolutionLabz budget bands from under USD 500 for a website to custom quotes for larger systems.",
+    "Every software project is quoted for the work. As a showcase, a simple website can start under USD 500. The exact price is confirmed in writing after a free call.",
   path: "/pricing",
 });
 
@@ -17,66 +17,16 @@ const crumbs = [{ name: "Pricing", path: "/pricing" }];
 
 const bands = [
   {
-    label: "Under USD 500",
+    label: "From under USD 500",
     examples: [
-      "Business website with 5 to 8 pages",
-      "Single landing page for a campaign",
-      "One-off automation or integration",
-      "SEO audit and technical fixes",
+      "A small business website or landing page",
+      "A one-off automation, shown as a starting example",
+      "Larger websites, stores, apps and custom systems are quoted separately",
     ],
-    timeline: "1 to 4 weeks",
+    timeline: "Confirmed in the quote",
     services: [
       { name: "Website Development", slug: "web-development" },
       { name: "SEO & Digital Marketing", slug: "seo-digital-marketing" },
-    ],
-  },
-  {
-    label: "USD 500 – 1,500",
-    examples: [
-      "Larger business website or redesign",
-      "Bilingual Arabic and English website",
-      "Shopify or WooCommerce store",
-      "IT consulting and project scoping",
-      "Security assessment and hardening",
-    ],
-    timeline: "2 to 6 weeks",
-    services: [
-      { name: "Website Development", slug: "web-development" },
-      { name: "E-commerce Development", slug: "ecommerce-development" },
-      { name: "IT Consulting", slug: "it-consulting" },
-      { name: "Cybersecurity", slug: "cybersecurity" },
-    ],
-  },
-  {
-    label: "USD 1,500 – 4,000",
-    examples: [
-      "Custom management system (5 to 10 screens)",
-      "Mobile app MVP with admin panel",
-      "Custom Next.js storefront",
-      "Connected set of business automations",
-      "Cloud migration with CI/CD setup",
-    ],
-    timeline: "6 to 14 weeks",
-    services: [
-      { name: "Custom Software", slug: "custom-software-development" },
-      { name: "Mobile App Development", slug: "mobile-app-development" },
-      { name: "Business Automation", slug: "business-automation" },
-      { name: "Cloud Solutions", slug: "cloud-solutions" },
-    ],
-  },
-  {
-    label: "Above USD 4,000 (custom quote)",
-    examples: [
-      "Large platform with several user types",
-      "Mobile app with payments, maps and real-time tracking",
-      "Multi-system integration programme",
-      "Full security overhaul for a regulated business",
-    ],
-    timeline: "10 to 16+ weeks",
-    services: [
-      { name: "Custom Software", slug: "custom-software-development" },
-      { name: "Mobile App Development", slug: "mobile-app-development" },
-      { name: "Cloud Solutions", slug: "cloud-solutions" },
     ],
   },
 ];
@@ -85,22 +35,22 @@ const faqs = [
   {
     question: "How much does a business website cost?",
     answer:
-      "A business website with 5 to 8 pages usually costs USD 300 to 1,200, depending on design, number of pages and integrations. A bilingual Arabic and English site costs a bit more because every page is built twice. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
+      "A business website is quoted for the pages, design and integrations you need. As a showcase, a simple site can start from USD 300. That is not a fixed price. We confirm the amount in writing after a free call.",
   },
   {
     question: "How much does a mobile app cost?",
     answer:
-      "An MVP mobile app with an admin panel usually costs USD 1,500 to 4,000 when built by our team in Pakistan. Simple apps can cost less; apps with payments, maps and several user types are quoted separately. The quote includes a milestone plan with a timeline.",
+      "A mobile app is quoted for the screens, users and features you need. As a showcase, a simple app can start under USD 1,500. That is not a fixed price. The quote includes a milestone plan and a timeline.",
   },
   {
     question: "How much does custom software cost?",
     answer:
-      "Most custom systems start from about USD 1,500, and smaller tools can cost less. The price depends on the number of screens, user roles and integrations, and larger systems get a custom quote. You get the price in writing before any development work starts.",
+      "Custom software is quoted for the screens, user roles and integrations. As a showcase, a smaller system can start from USD 1,500. You get the price in writing before any development work starts.",
   },
   {
     question: "Do you charge by the hour or give a fixed price?",
     answer:
-      "Our listed ranges are a starting point, not a fixed rate card. After a free discovery call we agree a written price for your project, so you know the total cost before work begins. The quote covers scope, milestones, deliverables and a timeline. Changes to scope during the project are quoted separately before they are built.",
+      "The figures on this page are showcase starting points, not a fixed rate card. After a free discovery call we agree a written price for your project, so you know the total cost before work begins. The quote covers scope, milestones, deliverables and a timeline. Changes to scope during the project are quoted separately before they are built.",
   },
   {
     question: "Can you quote in AED, SAR or PKR?",
@@ -137,7 +87,7 @@ export default function PricingPage() {
         crumbs={crumbs}
         eyebrow="Pricing · Flexible, open to discussion"
         title="How Much Does Software Development Cost?"
-        intro="Most projects we quote fall into one of four budget bands: under USD 500, USD 500 to 1,500, USD 1,500 to 4,000, or above USD 4,000 for larger custom work. A simple business website sits at the lower end; a mobile app or a custom management system usually sits in the middle or upper bands. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion. We confirm the price in writing after a free discovery call, and we can quote in AED, SAR or PKR."
+        intro="Every project is priced for the work you need. As a showcase, a simple website can start under USD 500. That is a starting example, not a rate card. We confirm the price in writing after a free discovery call, and we can quote in AED, SAR or PKR."
         whatsappMessage="Hi, I'd like to discuss pricing for a project."
       />
 
@@ -146,11 +96,10 @@ export default function PricingPage() {
         <Container className="flex max-w-6xl flex-col gap-8">
           <div className="flex flex-col gap-3">
             <h2 className="text-[1.75rem] font-bold leading-tight text-primary sm:text-[2rem]">
-              Budget bands at a glance
+              Showcase starting point
             </h2>
             <p className="max-w-3xl text-[15.5px] leading-relaxed text-muted">
-              These bands cover most of the projects we deliver. Your actual quote depends on scope, features and
-              integrations, which we define together on a free discovery call before any work starts.
+              This is a starting example for small work. Your quote depends on scope, features and integrations, which we define together on a free discovery call before any work starts.
             </p>
           </div>
 
@@ -160,7 +109,7 @@ export default function PricingPage() {
               <thead>
                 <tr className="border-b border-border bg-surface">
                   <th className="px-6 py-4 text-[13.5px] font-bold uppercase tracking-[0.1em] text-primary/60">
-                    Budget band
+                    Starting point
                   </th>
                   <th className="px-6 py-4 text-[13.5px] font-bold uppercase tracking-[0.1em] text-primary/60">
                     What it typically covers
@@ -231,7 +180,7 @@ export default function PricingPage() {
               What drives the price up or down?
             </h2>
             <p className="max-w-3xl text-[15.5px] leading-relaxed text-muted">
-              Every project is different, but these are the factors that move a quote between budget bands.
+              Every project is different, but these are the factors that change a quote.
             </p>
           </div>
 
@@ -307,18 +256,18 @@ export default function PricingPage() {
           <div className="flex flex-col gap-4">
             <h2 className="text-[1.75rem] font-bold leading-tight text-primary">Service pricing at a glance</h2>
             <p className="text-[15px] leading-relaxed text-muted">
-              Each service page has specific cost and timeline information. Here are the most common starting points. They are not fixed: larger work is quoted separately and we are happy to talk about price.
+              These are showcase starting points only. The real price is made for your project and confirmed in writing.
             </p>
             <div className="flex flex-col gap-3">
               {[
-                { name: "Business website (5–8 pages)", range: "USD 300 to 1,200", slug: "web-development" },
-                { name: "Shopify or WooCommerce store", range: "USD 500 to 1,500", slug: "ecommerce-development" },
+                { name: "Business website", range: "From USD 300", slug: "web-development" },
+                { name: "Shopify or WooCommerce store", range: "From USD 500", slug: "ecommerce-development" },
                 { name: "Custom software system", range: "From USD 1,500", slug: "custom-software-development" },
-                { name: "Mobile app MVP", range: "USD 1,500 to 4,000", slug: "mobile-app-development" },
-                { name: "Business automation", range: "USD 150 to 1,000", slug: "business-automation" },
-                { name: "Cloud migration and DevOps", range: "USD 300 to 2,500", slug: "cloud-solutions" },
-                { name: "Security assessment", range: "USD 300 to 1,500", slug: "cybersecurity" },
-                { name: "IT consulting and scoping", range: "USD 100 to 800", slug: "it-consulting" },
+                { name: "Mobile app", range: "From under USD 1,500", slug: "mobile-app-development" },
+                { name: "Business automation", range: "From USD 150", slug: "business-automation" },
+                { name: "Cloud migration and DevOps", range: "From USD 300", slug: "cloud-solutions" },
+                { name: "Security assessment", range: "From USD 300", slug: "cybersecurity" },
+                { name: "IT consulting and scoping", range: "From USD 100", slug: "it-consulting" },
               ].map((item) => (
                 <Link
                   key={item.slug}

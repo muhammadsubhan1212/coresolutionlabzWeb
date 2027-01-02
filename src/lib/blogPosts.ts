@@ -99,7 +99,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Does the choice change the cost of the app?",
         body: [
-          "Usually not by much. Both use one codebase for iPhone and Android, and that is where the saving comes from. The number of screens, user types, payment methods and connections to other systems changes the price far more. With our team, an MVP app with an admin panel usually costs USD 1,500 to 4,000 in either one.",
+          "Usually not by much. Both use one codebase for iPhone and Android, and that is where the saving comes from. The number of screens, user types, payment methods and connections to other systems changes the price far more. We quote each app for that work, in either framework.",
           "Your existing code can tip the balance. If you already have a React website with well-organised TypeScript, a React Native app may reuse some of the business logic, such as price rules and form checks. The screens themselves still have to be built for mobile.",
           "The cheapest framework is normally the one your team knows best. A developer who is learning on your project costs you time, whichever name is on the box.",
         ],
@@ -399,7 +399,7 @@ export const blogPosts: BlogPost[] = [
     title: "How Much Does a Mobile App Cost in the UAE?",
     seoTitle: "How Much Does a Mobile App Cost in the UAE? (2027)",
     metaDescription:
-      "Mobile app development costs in the UAE range from under USD 1,500 for a simple app to above USD 4,000 for complex platforms. See a full breakdown by app type, what changes the price, and how to get a realistic quote.",
+      "A mobile app for a UAE business is quoted for the screens, users and features. As a showcase, a simple app can start under USD 1,500. See what changes the price, and how to get a realistic quote.",
     publishedAt: "2026-12-26",
     updatedAt: "2026-12-30",
     author: { name: "Muhammad Subhan" },
@@ -407,13 +407,13 @@ export const blogPosts: BlogPost[] = [
     imageAlt: "Mobile app development illustration",
     readingTime: "7 min read",
     excerpt:
-      "A mobile app for a UAE business typically costs USD 1,500 to 4,000 for an MVP. This guide breaks down costs by app type, explains what moves the price up or down, and covers Gulf-specific factors like Arabic RTL and local payment gateways.",
+      "A mobile app for a UAE business is quoted for the work. This guide explains what moves the price up or down, and covers Gulf-specific factors like Arabic RTL and local payment gateways.",
     tags: ["mobile apps", "uae", "cost guide", "flutter", "app development"],
     content: [
       {
         heading: "How much does a mobile app cost in the UAE?",
         body: [
-          "A mobile app for a UAE business typically costs USD 1,500 to 4,000 for an MVP (minimum viable product) with an admin panel, when built by an experienced team based in Pakistan. Simple apps with fewer screens can cost less. Apps with payments, real-time tracking, maps and several user types are quoted separately, usually above USD 4,000. These are starting ranges, not fixed prices, and every quote is open to discussion.",
+          "A mobile app for a UAE business is quoted for the screens, users and features. As a showcase, a simple app with fewer screens can start under USD 1,500 when built by our team in Pakistan. Apps with payments, real-time tracking, maps and several user types are quoted separately. That showcase figure is not a fixed price.",
           "Those figures cover design, development, testing, app store publishing and a web-based admin panel. They are well below the rates charged by agencies in Dubai or Abu Dhabi, because the development work happens in Pakistan while project management and communication happen in your time zone.",
           "The rest of this article explains what determines where your app falls in that range, how Gulf-specific requirements affect the price, and what to expect when you ask for a quote.",
         ],
@@ -421,28 +421,22 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Mobile app cost breakdown by type",
         body: [
-          "The table below shows typical cost ranges for different kinds of mobile apps, based on the budget bands we quote for UAE, Saudi and Pakistani businesses. Every project is different, so treat these as a starting point for your own conversation with a development team.",
+          "The table below shows a showcase starting point for a simple app. Larger apps are quoted for the work. Every project is different, so treat this as a starting point for your own conversation with a development team.",
         ],
         table: {
-          headers: ["App type", "Typical cost (USD)", "Timeline", "Examples"],
+          headers: ["App type", "Starting point (USD)", "Timeline", "Examples"],
           rows: [
             [
               "Simple app (3–5 screens)",
-              "Under 1,500",
+              "From under 1,500",
               "4–6 weeks",
               "Business directory, event listing, company info app",
             ],
             [
-              "MVP app with admin panel",
-              "1,500–4,000",
-              "8–14 weeks",
-              "Customer ordering app, booking system, loyalty programme",
-            ],
-            [
-              "Feature-rich app",
-              "Above 4,000 (custom quote)",
-              "14–20+ weeks",
-              "App with payments, maps, chat, multiple user types, real-time tracking",
+              "MVP or feature-rich app",
+              "Quoted for the work",
+              "Confirmed in the quote",
+              "Ordering, booking, payments, maps, chat, or several user types",
             ],
           ],
         },
@@ -450,7 +444,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What makes a mobile app cost more or less",
         body: [
-          "Several factors move a mobile app quote between the budget bands above. Understanding them helps you make trade-offs early and avoid surprises later.",
+          "Several factors change a mobile app quote. Understanding them helps you make trade-offs early and avoid surprises later.",
           "Number of screens and features: A 5-screen app costs less than a 20-screen platform. Every screen needs design, development, testing and integration with the backend. If you can launch with fewer screens and add features after launch, you reduce the upfront cost.",
           "User types and permissions: An app with one user type (the customer) is simpler than one with admin, manager, delivery driver and customer roles, each with different dashboards and permissions. More roles means more screens, more business logic and more testing.",
           "Third-party integrations: Connecting to payment gateways, accounting tools, WhatsApp, courier APIs, government systems or mapping services adds development and testing time. Each integration has its own documentation, rate limits and edge cases.",
@@ -520,7 +514,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Is it cheaper to build a mobile app in Pakistan than in Dubai?",
         answer:
-          "Yes. Senior developers in Pakistan charge significantly less than agencies in Dubai or Abu Dhabi, which is why an MVP that might cost USD 15,000 to 30,000 with a UAE agency typically costs USD 1,500 to 4,000 with an experienced Pakistani team. The quality of code and design is comparable because the same frameworks, tools and processes are used. Communication happens in your time zone and you get the same deliverables: source code, store accounts and documentation.",
+          "Yes. Senior developers in Pakistan usually charge less than agencies in Dubai or Abu Dhabi, because the development work happens in Pakistan. The quality of code and design is comparable because the same frameworks, tools and processes are used. Communication happens in your time zone and you get the same deliverables: source code, store accounts and documentation. We quote each app in writing before work starts.",
       },
       {
         question: "How long does it take to build a mobile app?",

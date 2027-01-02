@@ -42,29 +42,9 @@ export function MarketPageView({ page }: { page: MarketPage }) {
             How much does a software project cost in {page.country}?
           </h2>
           <p className="text-[15.5px] leading-relaxed text-muted">
-            These are starting ranges, converted to {page.currency} at the fixed USD peg. They are not fixed prices: larger
-            or more complex work is quoted separately, and every price is open to discussion on a free call.
+            Every project is quoted for the work, in {page.currency} if you want. The price is confirmed in writing after a free call. A showcase starting point for small work is on the{" "}
+            <Link href="/pricing" className="font-semibold text-secondary underline-offset-2 hover:underline">pricing page</Link>.
           </p>
-          <div className="overflow-x-auto rounded-[1.25rem] border border-border">
-            <table className="w-full min-w-[560px] text-left text-[14.5px]">
-              <thead className="bg-surface text-primary">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">Budget (USD)</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Approx. {page.currency}</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Typical projects</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border text-primary/85">
-                {page.budgetBands.map((b) => (
-                  <tr key={b.band}>
-                    <td className="px-5 py-3">{b.band}</td>
-                    <td className="px-5 py-3">{b.local}</td>
-                    <td className="px-5 py-3 text-muted">{b.typical}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </Container>
       </section>
 

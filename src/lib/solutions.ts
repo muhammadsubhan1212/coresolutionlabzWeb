@@ -3,7 +3,7 @@ export const tailorPos = {
   path: "/solutions/pos-software-for-tailors",
   seoTitle: "Tailor Shop POS Software for UAE & Saudi",
   metaDescription:
-    "POS software for tailoring shops: measurements, stitching orders, advances, workshop stages and VAT invoices in one system. Features and cost in AED and SAR.",
+    "POS software for tailoring shops: measurements, stitching orders, advances, workshop stages and VAT invoices in one system. Features and a custom quote.",
   faqs: [
     {
       question: "Can the POS save customer measurements?",

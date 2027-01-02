@@ -44,11 +44,6 @@ const modules = [
   ["Reports and branches", "Sales, late orders and unpaid balances for one shop or several, with different access for each staff role."],
 ];
 
-const bands = [
-  ["USD 1,500 to 4,000", "AED 5,500 to 14,700", "SAR 5,625 to 15,000", "One shop: orders, measurements, workshop stages, billing and basic reports"],
-  ["Above USD 4,000 (custom quote)", "Above AED 14,700", "Above SAR 15,000", "Several branches, wages, fabric stock, a customer app or links to other systems"],
-];
-
 const h2 = "text-[1.75rem] font-bold leading-tight text-primary sm:text-[2rem]";
 const body = "max-w-3xl text-[15.5px] leading-relaxed text-muted";
 const link = "font-semibold text-secondary underline underline-offset-4 hover:text-primary";
@@ -214,32 +209,9 @@ export default function Page() {
         <Container className="flex max-w-6xl flex-col gap-6">
           <h2 className={h2}>How much does tailor shop POS software cost?</h2>
           <p className={body}>
-            A custom POS for one tailoring shop usually costs USD 1,500 to 4,000 and takes about 6 to 14 weeks. Several
-            branches, wages or a customer app move it into a custom quote. These are starting ranges, not fixed prices, and
-            you get the price in writing before work starts.
+            A custom POS is quoted for the shop. Several branches, wages or a customer app are quoted separately. You get the price in writing before work starts. A showcase starting point is on the{" "}
+            <Link href="/pricing" className={link}>pricing page</Link>.
           </p>
-          <div className="overflow-x-auto rounded-[1.25rem] border border-border" tabIndex={0} role="region" aria-label="Tailor shop POS cost ranges">
-            <table className="w-full min-w-[720px] text-left text-[14.5px]">
-              <thead className="bg-surface text-primary">
-                <tr>
-                  <th scope="col" className={th}>Budget (USD)</th>
-                  <th scope="col" className={th}>Approx. AED</th>
-                  <th scope="col" className={th}>Approx. SAR</th>
-                  <th scope="col" className={th}>What it usually covers</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border text-primary/85">
-                {bands.map(([usd, aed, sar, covers]) => (
-                  <tr key={usd}>
-                    <th scope="row" className={th}>{usd}</th>
-                    <td className="px-5 py-3">{aed}</td>
-                    <td className="px-5 py-3">{sar}</td>
-                    <td className="px-5 py-3 text-muted">{covers}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
           <p className={body}>
             Hosting, receipt printers and barcode scanners are separate. See the{" "}
             <Link href="/pricing" className={link}>pricing guide</Link> for how we quote.

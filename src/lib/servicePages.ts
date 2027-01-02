@@ -73,7 +73,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does custom software cost?",
         answer:
-          "Most custom systems start from about USD 1,500, and smaller tools can cost less. The price depends on the number of screens, user roles and integrations, and larger systems get a custom quote. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
+          "Custom software is quoted for the screens, user roles and integrations. We confirm the price in writing before any work starts. See the pricing page for how a quote is made.",
       },
       {
         question: "Can you move our data from spreadsheets into the new system?",
@@ -138,7 +138,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does a business website cost?",
         answer:
-          "A business website with 5 to 8 pages usually costs USD 300 to 1,200, depending on design, number of pages and integrations. A bilingual Arabic and English site costs a bit more because every page is built twice. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
+          "A business website is quoted for the pages, design and integrations. A bilingual Arabic and English site is quoted separately because every page is built twice. We confirm the price in writing before any work starts.",
       },
       {
         question: "Next.js or WordPress: which should I choose?",
@@ -208,7 +208,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does a mobile app cost in the UAE or Saudi Arabia?",
         answer:
-          "An MVP app with an admin panel usually costs USD 1,500 to 4,000 when built by our team in Pakistan, well below typical Dubai or Riyadh agency rates. Simple apps can cost less; apps with payments, maps and several user types get a custom quote. These are starting ranges, not fixed prices. Bigger or more complex work, like enterprise systems or projects with many integrations, is quoted separately, and every price is open to discussion.",
+          "A mobile app is quoted for the screens, users and features. Apps with payments, maps or several user types are quoted separately. We confirm the price in writing before any work starts.",
       },
       {
         question: "Flutter or React Native: which is better for a business app?",
