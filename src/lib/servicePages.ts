@@ -347,7 +347,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do I need the WhatsApp Business API or the free app?",
         answer:
-          "The free WhatsApp Business app cannot be automated reliably. Automation needs the WhatsApp Business API through an approved provider, which we set up under your business name.",
+          "The WhatsApp Business app is for a person answering chats. Automation needs the WhatsApp Business Platform. The guide is at /blog/whatsapp-business-api-automations.",
       },
       {
         question: "Will automation replace my staff?",

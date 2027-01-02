@@ -38,6 +38,155 @@ export const blogConfig = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "whatsapp-business-api-automations",
+    title: "WhatsApp Business API: Automations That Save SMEs Hours",
+    seoTitle: "WhatsApp Business API Automations for SMEs",
+    metaDescription:
+      "When a small business needs the WhatsApp Business API, which messages can be automated, how opt-in and the 24-hour window work, and how Meta charges.",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    author: { name: "Muhammad Subhan" },
+    image: "/assets/photos/professionals-reviewing-automation.jpeg",
+    imageAlt: "Team reviewing a business automation plan",
+    readingTime: "8 min read",
+    excerpt:
+      "The WhatsApp Business app is enough for a person answering chats. The WhatsApp Business API is for messages that should go out without someone typing them: confirmations, reminders and status updates, sent only to people who opted in.",
+    tags: ["whatsapp", "automation", "sme", "api"],
+    content: [
+      {
+        heading: "When does a small business need the WhatsApp Business API?",
+        body: [
+          "Use the WhatsApp Business app if one or two people can still answer every chat. Use the WhatsApp Business API, which Meta also calls the WhatsApp Business Platform, when the same message has to go to many customers, or when a website, shop or booking system should send the message without a person copying it.",
+          "WhatsApp’s own Business app page describes one-to-one chat, a business profile, a catalogue, greeting messages and away replies. That is useful. It is not a reliable way to connect WhatsApp to your orders, stock or calendar. Automation needs the platform APIs.",
+          "We build these automations. A one-off automation is quoted for the work. As a showcase, automation can start from USD 150. The exact price is confirmed in writing before work starts. See our business automation service for what a project includes.",
+        ],
+        links: [
+          { label: "Business automation", href: "/services/business-automation" },
+          { label: "Pricing", href: "/pricing" },
+          { label: "WhatsApp Business app", href: "https://business.whatsapp.com/products/business-app" },
+        ],
+      },
+      {
+        heading: "What is the difference between the Business app and the API?",
+        body: [
+          "The Business app is a phone app. A person opens it, reads the chat and types the reply. Greeting and away messages can go out automatically, but the app is built for a small team talking to customers.",
+          "The WhatsApp Business Platform is for software. Meta’s overview says the Cloud API can send text, media and interactive messages, and that webhooks deliver incoming messages and delivery updates to your server. The Business Management API handles templates, phone numbers and billing. You need a business portfolio, a WhatsApp account, a messaging account and a business app.",
+          "A number already used on the ordinary WhatsApp or WhatsApp Business app cannot be registered for Cloud API until that use is removed. Meta’s phone-number page says this directly. Plan the number before you promise customers a new automated line.",
+        ],
+        links: [
+          { label: "About the WhatsApp Business Platform", href: "https://developers.facebook.com/docs/whatsapp/overview" },
+          { label: "Business phone numbers", href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers" },
+        ],
+      },
+      {
+        heading: "Which WhatsApp automations save a team the most time?",
+        body: [
+          "The messages that save time are the ones staff already send many times a day with almost the same words. The useful ones are confirmations, reminders and status updates, not a bot that tries to replace a salesperson.",
+        ],
+        table: {
+          headers: ["Message", "When it should send", "What the customer gets"],
+          rows: [
+            ["Order or booking confirmation", "When the order or booking is saved", "What was booked, the time, and how to change it"],
+            ["Appointment reminder", "The day before, or a few hours before", "Time, place or link, and a way to reschedule"],
+            ["Payment reminder", "When an invoice is due or overdue", "Amount, due date and a payment link"],
+            ["Delivery or job status", "When the status changes in your system", "Packed, out for delivery, or completed"],
+            ["Answer to a common question", "When the customer asks, inside an open chat", "Hours, location, or the next step, with a person if needed"],
+          ],
+        },
+        links: [
+          { label: "Business automation FAQs", href: "/services/business-automation" },
+        ],
+      },
+      {
+        heading: "What is the 24-hour customer service window?",
+        body: [
+          "Meta’s pricing page says a 24-hour customer service window starts when a WhatsApp user messages or calls you. If they message again before it ends, the timer resets. Inside that window you can send ordinary replies: text, images and other non-template messages. Outside that window you can only reach the person with an approved template.",
+          "That rule decides the design. A reminder sent the next morning is usually a template. A reply to “where is my order?” can be a normal message if the customer wrote first and the window is still open.",
+          "Templates generally need Meta’s approval before you can send them. They have quality scores and messaging limits. A template that people block or report can be limited.",
+        ],
+        links: [
+          { label: "WhatsApp Business Platform pricing", href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" },
+        ],
+      },
+      {
+        heading: "Do customers have to opt in before you message them?",
+        body: [
+          "Yes. Meta’s opt-in page says a business may contact someone on WhatsApp only if that person gave their mobile number and confirmed they want further messages or calls from that business. The opt-in must say that the person is agreeing to receive messages, and it must name the business. It can be collected on a website, by SMS, by phone, or on paper, if local law is also followed.",
+          "You must honour an opt-out. Meta can rate-limit a number if quality stays low, for example if people block or report the messages. Buying a list of numbers and sending templates is not a shortcut. It is how a business number gets restricted.",
+        ],
+        links: [
+          { label: "Get opt-in for WhatsApp", href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in" },
+          { label: "WhatsApp Business Messaging Policy", href: "https://whatsappbusiness.com/policy/" },
+        ],
+      },
+      {
+        heading: "How does Meta charge for WhatsApp Business API messages?",
+        body: [
+          "Since 1 July 2025 Meta charges per delivered message from the business to the user. It does not charge for messages the customer sends you. The rate depends on the message category and the recipient’s country calling code. Meta publishes rate cards. Those rates change, so check the live pricing page before you budget. Do not copy an old “per conversation” price from a 2024 article.",
+          "Template messages are marketing, utility or authentication. Replies inside the 24-hour window can be service messages. Meta Business Agent messages are a separate category, charged from tokens.",
+          "Meta does not charge in two cases named on the pricing page, read on 2 January 2027. First, each business phone number gets 1,000 free service messages a month. Unused messages do not roll over. Second, a free entry-point window can open after a customer messages from an ad that clicks to WhatsApp, if you reply in time. Meta Business Agent messages are still charged in that window.",
+        ],
+        table: {
+          headers: ["Category", "Typical use", "Can it start a chat outside the 24-hour window?"],
+          rows: [
+            ["Marketing template", "An offer or a promotion", "Yes, if the template is approved and the person opted in"],
+            ["Utility template", "Order update, reminder, receipt", "Yes, under the same conditions"],
+            ["Authentication template", "A one-time code", "Yes, under the same conditions"],
+            ["Service reply", "Answer after the customer wrote", "No. Only inside the open window"],
+          ],
+        },
+      },
+      {
+        heading: "What should you prepare before an automation is built?",
+        body: [
+          "Write the messages first. Decide which events should send a WhatsApp message, which language each customer should get, and who on your team takes over when the customer asks something the template cannot answer.",
+          "Collect opt-in at the point where you already take the phone number: checkout, booking form or invoice. Keep a record of when and how the person agreed. Give a clear way to stop the messages.",
+          "Connect the automation to the system that already knows the truth. If the shop system says the order is packed, that is the moment to send “your order is packed”. A spreadsheet that someone updates at night will send late messages.",
+          "Test with your own numbers before customers see it. Check Arabic and English separately if you serve both. A reminder that arrives in the wrong language, or after the appointment, costs more trust than sending nothing.",
+        ],
+      },
+      {
+        heading: "Sources",
+        body: [
+          "These pages were read on 2 January 2027. Meta can change prices, limits and account names. Check the live pages before you sign a contract or publish a rate.",
+          "Meta, About the WhatsApp Business Platform. Meta, WhatsApp Business Platform pricing. Meta, Get opt-in for WhatsApp. Meta, Business phone numbers. WhatsApp, Business app. WhatsApp, Business Messaging Policy.",
+        ],
+        links: [
+          { label: "About the WhatsApp Business Platform", href: "https://developers.facebook.com/docs/whatsapp/overview" },
+          { label: "Pricing on the WhatsApp Business Platform", href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" },
+          { label: "Get opt-in for WhatsApp", href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the WhatsApp Business app enough for automation?",
+        answer:
+          "No, not for messages that should come from your orders, bookings or invoices. The app is for a person answering chats. Automation needs the WhatsApp Business Platform.",
+      },
+      {
+        question: "Can I keep my current WhatsApp number?",
+        answer:
+          "Only after that number is no longer used on the WhatsApp or WhatsApp Business app. Meta says a number already on WhatsApp cannot be registered for Cloud API until that use is deleted.",
+      },
+      {
+        question: "Can I send a reminder if the customer has not written today?",
+        answer:
+          "Yes, with an approved template, and only if the customer opted in. A normal free-text reminder cannot be sent outside the 24-hour window.",
+      },
+      {
+        question: "Does Meta charge for every WhatsApp message?",
+        answer:
+          "Meta charges for delivered messages from the business to the customer, by category and country. It does not charge for messages the customer sends you. Each business number also gets 1,000 free service messages a month. Check Meta’s live rate card for the current price.",
+      },
+      {
+        question: "Will a WhatsApp bot replace my staff?",
+        answer:
+          "No. The useful automations send the repeated updates. A person still handles complaints, exceptions and any chat the template cannot finish.",
+      },
+    ],
+  },
+  {
     slug: "shopify-vs-custom-nextjs-store",
     title: "Shopify vs a Custom Next.js Store: How to Choose",
     seoTitle: "Shopify vs a Custom Next.js Store",
